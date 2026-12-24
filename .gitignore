@@ -25,3 +25,6 @@ dist-ssr
 
 # Claude Desktop (local config only)
 .claude/
+
+# Supabase environment (local values only, never commit)
+.env.local

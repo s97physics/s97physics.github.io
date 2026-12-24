@@ -1,0 +1,116 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px 40px;
+  padding: clamp(24px, 4.5vw, 52px);
+  border-radius: 20px;
+  background: var(--navy);
+  color: #dbe4f5;
+}
+
+.intro {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+}
+
+.hero h1 {
+  color: #fff;
+  font-size: clamp(1.85rem, 1.4rem + 1.9vw, 2.75rem);
+}
+
+.intro p {
+  font-size: 1.1rem;
+}
+
+.hero :focus-visible {
+  outline-color: #fff;
+}
+
+.primary,
+.primary:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--navy);
+}
+
+.primary:hover {
+  background: var(--blue-soft);
+}
+
+.figure {
+  margin: 0;
+}
+
+.figure svg {
+  display: block;
+  width: 100%;
+}
+
+.figure figcaption {
+  margin-top: 10px;
+  font-size: 0.9rem;
+}
+
+.gridLine {
+  fill: none;
+  stroke: var(--grid-line, #2b3f6d);
+}
+
+.arrow {
+  stroke: var(--arrow-color, #8db4ff);
+  stroke-width: 2.5;
+}
+
+.arrowHead {
+  fill: var(--arrow-color, #8db4ff);
+}
+
+.ball {
+  fill: #fff;
+}
+
+.gradeName {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.gradeName span {
+  color: var(--blue);
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.topics {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.steps li::marker {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .figure figcaption {
+    display: none;
+  }
+}
