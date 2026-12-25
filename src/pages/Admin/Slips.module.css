@@ -1,0 +1,87 @@
+.panel {
+  margin-bottom: 28px;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  margin-bottom: 18px;
+}
+
+.slips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slips li {
+  display: grid;
+  gap: 8px;
+  padding: 14px 18px;
+  border: 1px dashed #7d84ad;
+  background: #fff;
+  color: #1b1f4b;
+}
+
+.site {
+  font-weight: 700;
+}
+
+.student {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.student strong {
+  overflow-wrap: anywhere;
+}
+
+.student span {
+  flex-shrink: 0;
+}
+
+.slips dl {
+  display: flex;
+  gap: 28px;
+  margin: 0;
+}
+
+.slips dt {
+  font-size: 0.85rem;
+}
+
+.slips dd {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+}
+
+.note {
+  font-size: 0.8rem;
+}
+
+/* Khi in: 2 cột trên giấy A4, cắt theo đường nét đứt. */
+@media print {
+  .slips {
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .slips li {
+    min-height: 46mm;
+    align-content: center;
+    break-inside: avoid;
+  }
+}

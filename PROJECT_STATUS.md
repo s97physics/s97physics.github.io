@@ -7,7 +7,7 @@
 |---|---|
 | Repository | `s97physics/s97physics.github.io` (nhánh `main`) |
 | Website | https://s97physics.github.io/ |
-| Giai đoạn hiện tại | **GĐ1A – cuối Bước 8.** Bước 0–6 xong; giao diện đã viết, đăng nhập thật đạt (giáo viên và học sinh). Bước 7 và 9 xong. Còn: ⛔ Điểm dừng 2 (cho phép đưa lên website thật), nền tối |
+| Giai đoạn hiện tại | **GĐ1A đã lên website thật (2026-12-26).** Còn: thử đăng nhập thật trên website. Tiếp theo: GĐ1B (đang làm) |
 | Cập nhật lần cuối | 2026-12-26 |
 
 Tài liệu:
@@ -23,11 +23,11 @@ Tài liệu:
 | Chuẩn bị | Node.js, Git, Vite, GitHub Pages, GitHub Actions | ✅ Xong (commit `87a2454`) |
 | 0 | Khảo sát và thiết kế | ✅ **Xong** (giáo viên xác nhận 2026-12-17): kiến trúc v3.2, quy định câu hỏi C1–C3 (tài liệu chưa commit) |
 | Supabase | Phần A của SUPABASE_SETUP.md + `.env.local` | ✅ Xong (2026-12-17), xem mục 1.1 |
-| 1A | Nền tảng và xác thực | 🟡 Đang làm: backend đăng nhập xong và đã kiểm chứng; giao diện gần xong; chưa lên website thật |
-| 1B | Quản lý lớp và học sinh | ⬜ |
+| 1A | Nền tảng và xác thực | 🟡 Đang làm: backend đăng nhập xong và đã kiểm chứng; giao diện đã lên website thật (2026-12-26) |
+| 1B | Quản lý lớp và học sinh | 🔄 Đang làm |
 | 2 | Khóa học, quyền học bổ sung, bài học, học liệu, video, tiến độ, thông báo | ⬜ |
 | 3 | Câu hỏi 3 dạng, đề, làm bài, chấm điểm, xem đáp án, nhắc bài chưa hoàn thành | ⬜ |
-| 4 | Thời gian học, dashboard theo dõi, xuất CSV | ⬜ |
+| 4 | Thời gian học, dashboard theo dõi, xuất Excel | ⬜ |
 | 5 | Kiểm thử bảo mật / điện thoại / tải, tối ưu, project production | ⬜ |
 
 ### 1.1. Thiết lập Supabase đã hoàn thành (2026-12-17)
@@ -50,7 +50,7 @@ Còn cần giáo viên tự kiểm tra lại (không cần gửi thông tin):
 
 ## 2. Hiện trạng mã nguồn
 
-- **Git:** `main` trên GitHub vẫn ở `87a2454` (website thật là trang mẫu Vite). Nhánh `giao-dien-s97` chứa toàn bộ GĐ1A, chờ đưa lên `main`.
+- **Git:** `main` và `giao-dien-s97` trên GitHub cùng ở `f4cfbdd` (website thật chạy bản GĐ1A). Nhánh `main` trên máy giáo viên chưa cập nhật theo.
   - **Chưa đưa lên Git:** `supabase/`, `docs/SUPABASE_SETUP.md`, `.env.example`.
 - **Supabase (project dev VatLyTrucTuyen):** migration GĐ1A đã chạy; `student-login` và `admin-students` (chỉ "tạo") đang hoạt động.
 - **Công cụ:** Node.js 26.15, npm 11.21, React 19.3, Vite 8.4, oxlint 1.94, Supabase CLI 3.6.0.
@@ -237,12 +237,49 @@ Chi tiết lý do ở ARCHITECTURE.md mục 4.2.
 | 1B-4 | Thêm học sinh (mã và PIN tự sinh), sửa họ tên/lớp |
 | 1B-5 | Khóa / mở khóa tài khoản (mặc định thay cho xóa); mở khóa tạm (do nhập sai); xóa vĩnh viễn **chỉ khi chưa có dữ liệu học tập** (xác nhận hai lần; ARCHITECTURE 5.5.1) |
 | 1B-6 | Cấp lại PIN (PIN hiện một lần) |
-| 1B-7 | Cài `papaparse`; import CSV (mẫu `Họ tên, Lớp`, báo dòng lỗi); export CSV (không có PIN) |
+| 1B-7 | Import Excel/Word (mẫu `Họ tên, Lớp`, báo dòng lỗi); export Excel, in/lưu PDF (không có PIN) |
 | 1B-8 | In / tải phiếu đăng nhập (mã + PIN) sau khi tạo hoặc cấp lại PIN |
 | 1B-9 | `/admin`: tổng số học sinh, số đang hoạt động / bị khóa, số theo lớp |
 
+#### Kế hoạch chi tiết GĐ1B (2026-12-26, **ĐÃ DUYỆT**)
+
+**Nguyên tắc:** không thêm bảng. Dự kiến không cần migration; nếu Bước 10a cho thấy cần thì dừng, trình riêng. Website thật dùng chung project Supabase đang phát triển, nên triển khai `admin-students` có tác dụng ngay với website thật: giữ nguyên thao tác `create`, giữ bản cũ để quay lại.
+
+| Bước | Việc | Cần giáo viên |
+|---|---|---|
+| 10a ✅ | Mở quyền thư mục `supabase/` cho Claude. Đọc (không sửa) migration và hàm hiện có, xác nhận quyền ghi `students`, ràng buộc xóa lớp, cách đọc `locked_until` | ✋ Tự sửa quy tắc quyền trên máy |
+| 10b ✅ | Viết thêm 7 thao tác của `admin-students` (bảng dưới) và kiểm thử trên máy | |
+| 10c ✅ | Triển khai `admin-students`; chạy lại K12 qua hàm bằng học sinh thử | ✋ Cho phép triển khai và ghi dữ liệu thử; đăng nhập giáo viên |
+| 11a ✅ | `/admin/classes`: thêm, sửa, xóa lớp; số học sinh mỗi lớp; không xóa lớp còn học sinh | |
+| 11b ✅ | `/admin/students`: danh sách, tìm theo tên/mã, lọc theo lớp; thêm, sửa; cấp PIN, mở khóa tạm, khóa/mở, xóa | |
+| 11c ✅ | Phiếu đăng nhập khổ A4: địa chỉ website, họ tên, lớp, mã, PIN | ✋ Duyệt mẫu phiếu |
+| 12a ✅ | Nhập Excel/Word (thư viện `fflate`; xem trước, báo dòng lỗi, rồi mới tạo); xuất Excel, in/lưu PDF, không có PIN | |
+| 12b ✅ | Tổng quan `/admin`: tổng số, đang hoạt động, bị khóa, số theo lớp | |
+| 12c ✅ | Kiểm tra cuối GĐ1B (danh sách dưới) | |
+| ⛔ 3 | Báo cáo | ✋ Cho phép commit, push, đưa lên website thật; quyết định giữ hay xóa tài khoản thử |
+
+| Thao tác | Quy tắc ở máy chủ |
+|---|---|
+| `update` | Chỉ họ tên và lớp. Đổi lớp **không** đổi mã học sinh |
+| `reset_pin` | PIN mới, PIN và phiên cũ hết hiệu lực ngay, xóa khóa tạm. Tối đa 30 lần / 10 phút, đếm số học sinh được cấp lại theo `pin_updated_at` (tính cả `enable`, không tính lúc tạo tài khoản) |
+| `unlock` | Bỏ khóa tạm, giữ PIN. Đặt `locked_until` về quá khứ (không để trống) để các lượt sai cũ không bị đếm lại |
+| `disable` | `status = 'disabled'` trước, rồi chặn trong Auth |
+| `enable` | Bỏ chặn Auth, cấp PIN mới, sau cùng mới `active` |
+| `delete` | Từ chối nếu có dữ liệu học tập (ARCHITECTURE 5.5.1); giao diện xác nhận hai lần, máy chủ yêu cầu gửi kèm đúng mã học sinh |
+| `locks` | Trả danh sách học sinh đang bị khóa tạm; không trả dữ liệu PIN |
+
+**Chi tiết giao diện:**
+- PIN chỉ nằm trong bộ nhớ trang, không lưu vào trình duyệt; cảnh báo khi rời trang mà chưa in.
+- Nhập danh sách: gọi `create` cho từng em, có thanh tiến độ. Em nào lỗi thì báo riêng, em đã tạo vẫn giữ và in được phiếu. Lớp chưa có → báo lỗi dòng, không tự tạo lớp. Trùng họ tên trong cùng lớp → cảnh báo.
+- File mẫu và file xuất có dấu tiếng Việt mở đúng bằng Excel; ô bắt đầu bằng `=`, `+`, `-`, `@` được vô hiệu hóa công thức khi xuất.
+
+**Đã duyệt thêm:** hiện 10 lần đăng nhập gần nhất trong trang từng học sinh (dữ liệu `login_events` có sẵn).
+
+**Lưu ý:** GĐ5 dự kiến chuyển sang project production sạch. Nếu cấp tài khoản học sinh thật trước đó thì phải quyết định dùng luôn project hiện tại hay cấp lại tài khoản khi chuyển.
+
 **Kiểm tra cuối GĐ1B:**
-- Import CSV tạo đúng mã, đúng lớp; dòng lỗi được báo rõ.
+- Học sinh hoặc người chưa đăng nhập gọi mọi thao tác của `admin-students` đều bị từ chối (403/401).
+- Nhập Excel/Word tạo đúng mã, đúng lớp; dòng lỗi được báo rõ.
 - Export không chứa PIN.
 - PIN cũ hết hiệu lực sau khi cấp lại.
 - Học sinh bị khóa không đăng nhập được, và phiên cũ không đọc được dữ liệu.
@@ -376,7 +413,7 @@ Ký hiệu: ✋ cần giáo viên cho phép trước; ⛔ dừng để giáo vi�
 | 8 | Giao diện GĐ1A (`react-router`, trang chủ, `/login` – có chống gửi trùng như 1A-7, điều hướng, đăng xuất, khung `/student` `/admin`, sáng/tối); xóa trang thử | Viết, kiểm tra trên trình duyệt | Xem thử; duyệt câu chữ thông báo đăng nhập (P5) |
 | 9 | Biến môi trường trong workflow, `README.md`, `index.html` tiếng Việt | Viết | Thêm 2 GitHub **Variables** công khai (không phải Secrets) |
 | ⛔ 2 | Kiểm tra cuối GĐ1A | Báo cáo | ✋ Cho phép commit/push (push lên `main` = website thật thay đổi) |
-| 10–12 | GĐ1B: `admin-students` đủ chức năng; trang lớp, học sinh, CSV (`papaparse`), phiếu đăng nhập, tổng quan; kiểm thử | Viết, triển khai, kiểm thử | ✋ Cho phép triển khai; duyệt mẫu phiếu |
+| 10–12 | GĐ1B: `admin-students` đủ chức năng; trang lớp, học sinh, nhập/xuất Excel, Word, phiếu đăng nhập, tổng quan; kiểm thử | Viết, triển khai, kiểm thử | ✋ Cho phép triển khai; duyệt mẫu phiếu |
 | ⛔ 3 | Kiểm tra cuối GĐ1B | Báo cáo | ✋ Cho phép commit/push |
 
 Danh sách file cụ thể của Bước 8 (giao diện GĐ1A) giữ như bản trước:
@@ -419,7 +456,7 @@ Danh sách file cụ thể của Bước 8 (giao diện GĐ1A) giữ như bản 
 |---|---|
 | 2 | 3 khóa học<br>Cấp quyền học bổ sung (`enrollments`) trong trang học sinh<br>Bài học: tạo, sửa, xóa, sắp xếp, ẩn/hiện<br>Link video nhúng; PDF + văn bản (lý thuyết, bài tập, đáp án)<br>Học sinh xem bài của khóa được học; ghi bài đã mở / hoàn thành<br>Thông báo đơn giản |
 | 3 | Cài `katex`<br>Ngân hàng câu hỏi 3 dạng (ô LaTeX có xem trước; upload hình đề bài và lời giải)<br>Bài luyện tập cuối bài và đề kiểm tra<br>Giao diện làm bài; chấm điểm; xem đáp án theo quy tắc X5<br>Ô "Cần nhắc nhở" cho giáo viên<br>Kiểm thử tự động cho hàm đọc số và hàm chấm |
-| 4 | Heartbeat và thời gian học<br>Dashboard: bài đã học, thời gian học, luyện tập đã/chưa hoàn thành, điểm, số lần làm, lịch sử<br>Bộ lọc; xuất CSV |
+| 4 | Heartbeat và thời gian học<br>Dashboard: bài đã học, thời gian học, luyện tập đã/chưa hoàn thành, điểm, số lần làm, lịch sử<br>Bộ lọc; xuất Excel |
 | 5 | Rà soát bảo mật<br>Kiểm thử điện thoại, phòng máy, tải<br>Tối ưu<br>Project production sạch<br>Hướng dẫn sử dụng |
 
 ---
@@ -427,10 +464,11 @@ Danh sách file cụ thể của Bước 8 (giao diện GĐ1A) giữ như bản 
 ## 8. Việc tiếp theo
 
 1. ✅ **Bước 7:** giáo viên duyệt câu giới thiệu, chủ đề, logo chữ S97; **không** đăng thông tin giáo viên (2026-12-26).
-2. **Nền tối** (1A-5) chưa làm; bản đầu lên website chỉ có nền sáng.
-3. **Bước 9:** ✅ `README.md`, `deploy.yml` xong trên máy; 2 GitHub Variables đã tạo (2026-12-26).
-4. **Trước ⛔ Điểm dừng 2:** chờ giáo viên cho phép đưa lên `main`. Còn mở: xóa `dev-test/`; bỏ `http://localhost:5173` khỏi `ALLOWED_ORIGIN`; quyết định giữ hay xóa dữ liệu thử, demo.
-5. **Ghi nhận còn mở (mức thấp, chấp nhận):** lỗi "One-time token not found" khi cùng một tài khoản đăng nhập chồng lượt; `has_live_session()` báo lỗi thay vì trả false khi `session_id` không phải uuid (vẫn từ chối).
+2. **Nền tối** (1A-5): không làm, theo hồ sơ bàn giao.
+3. **GĐ1B:** kế hoạch chi tiết ở mục 6, đã duyệt. Trang Lớp và Tổng quan xong trên máy; `admin-students` viết xong trên máy, đã triển khai và thử thật 22/22 mục đạt; trang Học sinh xong trên máy; mẫu phiếu đã duyệt; nhập Excel/Word, xuất Excel/PDF xong trên máy. Đã thử nhập thật 2 em giả, đạt. Giáo viên xác nhận bản in danh sách và nút tải file mẫu đều ổn. Còn: ⛔ Điểm dừng 3. Chưa thử đăng nhập thật trên website.
+4. **Bước 9:** ✅ `README.md`, `deploy.yml` xong trên máy; 2 GitHub Variables đã tạo (2026-12-26).
+5. **Trước ⛔ Điểm dừng 2:** ✅ giáo viên cho phép, đã đưa lên `main` (2026-12-26). Còn mở: xóa `dev-test/`; bỏ `http://localhost:5173` khỏi `ALLOWED_ORIGIN`; quyết định giữ hay xóa dữ liệu thử, demo.
+6. **Ghi nhận còn mở (mức thấp, chấp nhận):** lỗi "One-time token not found" khi cùng một tài khoản đăng nhập chồng lượt; `has_live_session()` báo lỗi thay vì trả false khi `session_id` không phải uuid (vẫn từ chối).
 
 ---
 
@@ -486,3 +524,13 @@ Danh sách file cụ thể của Bước 8 (giao diện GĐ1A) giữ như bản 
 | 2026-12-26 | **Đăng nhập thật trên giao diện mới: ĐẠT** (project dev). Giáo viên đặt lại mật khẩu, đăng nhập và tự tạo 3 học sinh demo qua `/dev-test/demo.html`: `HS10003` (Demo 10), `HS11001` (Demo 11), `HS12001` (Demo 12); PIN do giáo viên giữ. Phiên `HS10003` kiểm tra chỉ đọc: `get_my_access()` = `student`, đúng tên và lớp; đọc `profiles` chỉ 1 dòng của mình, `classes` và `students` 0 dòng |
 | 2026-12-26 | **Bước 9 (phần Claude):** viết lại `README.md`; `deploy.yml` nhận 2 GitHub Variables công khai và **dừng build** nếu thiếu biến hoặc khóa không phải `sb_publishable_…` (thử 6 trường hợp, đúng cả 6). **Kiểm tra cuối GĐ1A với máy chủ thật, phiên học sinh demo:** vào `/admin` → `/forbidden`; `students`, `classes`, `login_events` 0 dòng; `student_credentials` bị từ chối; sửa `profiles.role` bị từ chối (42501); gọi `admin-students` → 403; `profiles` chỉ 1 dòng của mình. Auth: đăng ký công khai tắt, đăng nhập ẩn danh tắt, email bật |
 | 2026-12-26 | Giáo viên duyệt nội dung trang chủ, bỏ phần giáo viên. Xóa file mẫu Vite không còn dùng (`src/App.css`, `src/index.css`, `src/assets/`, `public/icons.svg`, `public/favicon.svg`; vẫn còn trong lịch sử Git) |
+| 2026-12-26 | **Đưa GĐ1A lên website thật** (giáo viên cho phép gộp): `main` tiến thẳng `87a2454` → `f4cfbdd`, build và deploy thành công. Kiểm tra https://s97physics.github.io: các trang công khai mở đúng, không tràn ngang trên điện thoại; chưa đăng nhập vào `/admin`, `/student` → `/login`; bản build có đúng dự án Supabase và khóa công khai, không có khóa bí mật; `student-login` chấp nhận nguồn website. Đường dẫn con mở trực tiếp trả mã 404 kèm trang đúng (cách `404.html` của GitHub Pages, chấp nhận). **Chưa thử đăng nhập thật trên website** |
+| 2026-12-26 | Lập kế hoạch chi tiết GĐ1B (mục 6), chờ duyệt. Chưa viết mã, chưa thay đổi Supabase |
+| 2026-12-26 | Giáo viên duyệt kế hoạch GĐ1B, gồm lịch sử đăng nhập. Làm trước phần không cần `supabase/`: `/admin/classes` và Tổng quan `/admin` (`services/classes.js`, `hooks/useLoad.js`, `LoadState.jsx`, `Admin/*`). Thử với **máy chủ giả**: trùng tên, bấm lưu nhiều lần, không đủ quyền, lớp còn học sinh, mất kết nối đều đúng; 1280 và 375 px không tràn. **Chưa thử với Supabase thật**, chưa commit |
+| 2026-12-26 | **GĐ1B Bước 10a, 10b.** Giáo viên mở quyền `supabase/` (vẫn cấm sửa `migrations/`). Đọc migration: **không cần migration mới** (máy chủ đủ quyền ghi; database tự chặn xóa lớp còn học sinh; tên lớp tối đa 20 ký tự, đã sửa ô nhập cho khớp). `admin-students`: thêm `actions.ts`, `input.ts` với 7 thao tác; `create` giữ nguyên. Kiểm thử 9 mục mới (`admin_test.ts`) và 6 mục cũ đạt, chạy bằng Node với supabase-js thật và máy chủ giả. **Chưa** kiểm tra kiểu bằng Deno, **chưa triển khai**, chưa thử với Supabase thật |
+| 2026-12-26 | **GĐ1B Bước 10c – triển khai** (giáo viên cho phép): `admin-students` lên VatLyTrucTuyen, phiên bản 3, `verify_jwt` = true; `student-login` không đổi (phiên bản 2). Trước khi triển khai: bản đang chạy khớp bản sao lưu. Sau khi triển khai: 7 file trên máy chủ khớp bản trên máy; không đăng nhập hoặc token giả → 401; website thật vẫn mở được. **Chưa thử các thao tác với phiên giáo viên thật** |
+| 2026-12-26 | **GĐ1B Bước 10c đạt 22/22** trên máy chủ thật với phiên giáo viên (`dev-test/admin-check.html`): sửa, cấp PIN, mở khóa tạm, khóa/mở, tạo, xóa; học sinh gọi 8 thao tác đều 403; phiên cũ mất quyền ngay; lịch sử đăng nhập được giữ; tài khoản giáo viên không bị tác động. Sau khi thử: 5 học sinh như cũ, HS10001/HS10002 trở lại tên, lớp ban đầu (PIN mới, không lưu) |
+| 2026-12-26 | **Bước 11b, 11c (trên máy):** `/admin/students` (tìm không cần dấu, lọc lớp, thêm, sửa, PIN, khóa/mở, xóa, 10 lần đăng nhập) và phiếu đăng nhập A4, 10 phiếu/trang. Thao tác ghi thử với **máy chủ giả**; đọc danh sách đã thử với dữ liệu thật. Phiếu mới xem mô phỏng trang in, chưa in thật. Chưa commit |
+| 2026-12-26 | Giáo viên duyệt mẫu phiếu. **Bước 12a (trên máy):** cài `papaparse` 5.7.2; `utils/studentCsv.js`, `ImportStudents.jsx`: nhận dấu phẩy, chấm phẩy, tab, UTF-8/UTF-16; xem trước, báo dòng lỗi, bỏ qua em trùng họ tên trong lớp (chọn được nếu muốn tạo); tạo lần lượt, dừng khi mất kết nối, nhập lại file để làm tiếp. Xuất CSV không có PIN, chặn công thức. Sửa 2 lỗi phát hiện khi thử: đoán sai dấu phân cách khi file có một học sinh; bấm đúp nút tạo sinh tài khoản trùng. 10 kiểm thử đọc file đạt; giao diện thử với máy chủ giả. **Chưa** nhập CSV vào máy chủ thật, chưa mở file bằng Excel, chưa commit |
+| 2026-12-26 | Giáo viên không muốn dùng CSV. **Đổi 12a (trên máy):** gỡ `papaparse`, thêm `fflate` 0.8.4 (MIT, đọc/ghi zip); bỏ `utils/studentCsv.js`, thay bằng `utils/office.js` (đọc bảng trong .xlsx, .docx; tạo .xlsx) và `utils/studentList.js`. Nhập Excel/Word: tự tìm dòng tiêu đề, họ và tên tách hai cột, mỗi trang tính một lớp, không có cột Lớp thì chọn lớp trên màn hình, dòng không có STT (tổng cộng) bị bỏ. Xuất Excel; danh sách và phiếu in hoặc lưu PDF (`PrintOnly.jsx`). File PDF, .doc, .xls không nhập trực tiếp: báo cách lưu lại. Đã thử file tạo bằng `exceljs`, `docx`, với máy chủ giả, 375 px không tràn; file xuất mở được bằng trình xem trước của macOS. **Chưa** thử file từ Word/Excel thật, chưa nhập vào máy chủ thật, chưa in thật, chưa commit |
+| 2026-12-26 | **12c, thử nhập trên máy chủ thật (giáo viên cho phép):** nhập file Excel 2 em giả vào lớp Thử 10A: tạo đủ 2 em (HS10004, HS10005), đúng tên, đúng lớp, có 2 phiếu với PIN 8 số, lệnh in nhận đủ 2 phiếu; nhập lại file thì nhận ra 2 em trùng, không tạo thêm. Đã xóa 2 em giả, còn đúng 5 tài khoản cũ. Giáo viên xác nhận bản in danh sách và nút tải file Excel mẫu đều ổn. Chưa kiểm chứng: file thật của trường, đăng nhập bằng PIN vừa cấp |

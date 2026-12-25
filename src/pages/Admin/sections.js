@@ -1,4 +1,4 @@
-// Các mục quản trị theo ARCHITECTURE 3.1. Hiện chỉ là khung, chưa có chức năng.
+// Các mục quản trị theo ARCHITECTURE 3.1. Mục nào có trang thật thì khai báo trong AdminArea.jsx.
 export const sections = [
   {
     path: 'students',
