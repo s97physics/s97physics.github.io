@@ -31,9 +31,9 @@
   gap: 12px;
   min-height: 46px;
   padding: 6px 14px 6px 22px;
-  border-radius: 0 10px 10px 0;
+  border-radius: 0 999px 999px 0;
   color: var(--muted);
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -69,9 +69,9 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--blue-soft);
-  color: var(--blue-dark);
-  font-weight: 700;
+  background: var(--yellow);
+  color: var(--navy);
+  font-weight: 800;
 }
 
 .user {
@@ -117,8 +117,8 @@
 
   .nav a {
     min-height: 44px;
-    padding: 6px 12px;
-    border-radius: 10px;
+    padding: 6px 14px;
+    border-radius: 999px;
   }
 
   .nav svg {

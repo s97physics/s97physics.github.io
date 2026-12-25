@@ -1,4 +1,5 @@
 import { Navigate, useParams } from 'react-router'
+import GradeHeader from '../../components/common/GradeHeader.jsx'
 import GradeTabs from '../../components/common/GradeTabs.jsx'
 import { findGrade } from '../../config/site.js'
 import NotFound from '../NotFound/NotFound.jsx'
@@ -11,10 +12,9 @@ export default function Lectures() {
 
   return (
     <>
-      <header className="page-header">
-        <h1>Bài giảng Vật lí {info.grade}</h1>
-        <p>Bài giảng đang được chuẩn bị. Khi có bài, học sinh đăng nhập để xem.</p>
-      </header>
+      <GradeHeader grade={info.grade} title={`Bài giảng Vật lí ${info.grade}`}>
+        Bài giảng đang được chuẩn bị. Khi có bài, học sinh đăng nhập để xem.
+      </GradeHeader>
       <GradeTabs base="/lectures" />
       <ul className="topic-list">
         {info.topics.map((topic) => (

@@ -1,8 +1,9 @@
 import { Link } from 'react-router'
+import GradeArt from '../../components/common/GradeArt.jsx'
 import { grades, site } from '../../config/site.js'
 import { useAuth } from '../../hooks/useAuth.js'
+import HoopGame from './HoopGame.jsx'
 import styles from './Home.module.css'
-import Projectile from './Projectile.jsx'
 
 export default function Home() {
   const { access } = useAuth()
@@ -19,15 +20,16 @@ export default function Home() {
             </Link>
           )}
         </div>
-        <Projectile />
+        <HoopGame />
       </section>
 
       <section className="section">
         <h2>Chọn khối lớp</h2>
-        <div className="grid">
+        <div className={styles.grades}>
           {grades.map(({ grade, topics }) => (
-            <Link key={grade} className="card" to={`/courses/${grade}`}>
-              <h3 className={styles.gradeName}>
+            <Link key={grade} className={styles.grade} data-grade={grade} to={`/courses/${grade}`}>
+              <GradeArt grade={grade} />
+              <h3>
                 Vật lí <span>{grade}</span>
               </h3>
               <ul className={styles.topics}>
@@ -35,7 +37,7 @@ export default function Home() {
                   <li key={topic}>{topic}</li>
                 ))}
               </ul>
-              <span className="card-link">Vào Lớp {grade}</span>
+              <span className={styles.enter}>Vào Lớp {grade}</span>
             </Link>
           ))}
         </div>
@@ -44,11 +46,17 @@ export default function Home() {
       <section className="section">
         <h2>Cách sử dụng</h2>
         <ol className={styles.steps}>
-          <li>Nhận mã học sinh và PIN từ giáo viên.</li>
           <li>
-            Bấm <strong>Đăng nhập</strong>, chọn mục <strong>Học sinh</strong>.
+            <span>Nhận mã học sinh và PIN từ giáo viên.</span>
           </li>
-          <li>Vào khối lớp của mình để học bài, luyện tập và làm bài kiểm tra.</li>
+          <li>
+            <span>
+              Bấm <strong>Đăng nhập</strong>, chọn mục <strong>Học sinh</strong>.
+            </span>
+          </li>
+          <li>
+            <span>Vào khối lớp của mình để học bài, luyện tập và làm bài kiểm tra.</span>
+          </li>
         </ol>
       </section>
     </>

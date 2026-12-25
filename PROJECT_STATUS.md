@@ -7,8 +7,8 @@
 |---|---|
 | Repository | `s97physics/s97physics.github.io` (nhánh `main`) |
 | Website | https://s97physics.github.io/ |
-| Giai đoạn hiện tại | **GĐ1A – Bước 8 (giao diện, Issue #2):** đã viết khung giao diện, `lint`, `build` và kiểm tra trên trình duyệt đạt (đăng nhập thử bằng phản hồi giả); **chưa thử đăng nhập thật**, chờ giáo viên duyệt. Bước 0–6 xong; ⛔ Điểm dừng 1 đã giải quyết (2026-12-18). Nội dung trang chủ (Bước 7) đang là bản nháp chờ duyệt. Website thật chưa đổi; chưa commit phần GĐ1A |
-| Cập nhật lần cuối | 2026-12-25 |
+| Giai đoạn hiện tại | **GĐ1A – cuối Bước 8.** Bước 0–6 xong; giao diện đã viết, đăng nhập thật đạt (giáo viên và học sinh). Còn: nội dung trang chủ (Bước 7), nền tối, Bước 9, ⛔ Điểm dừng 2 |
+| Cập nhật lần cuối | 2026-12-26 |
 
 Tài liệu:
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): kiến trúc, database, đăng nhập, RLS, câu hỏi, chấm điểm
@@ -23,7 +23,7 @@ Tài liệu:
 | Chuẩn bị | Node.js, Git, Vite, GitHub Pages, GitHub Actions | ✅ Xong (commit `87a2454`) |
 | 0 | Khảo sát và thiết kế | ✅ **Xong** (giáo viên xác nhận 2026-12-17): kiến trúc v3.2, quy định câu hỏi C1–C3 (tài liệu chưa commit) |
 | Supabase | Phần A của SUPABASE_SETUP.md + `.env.local` | ✅ Xong (2026-12-17), xem mục 1.1 |
-| 1A | Nền tảng và xác thực (bắt đầu bằng kiểm chứng đăng nhập) | 🟡 Kế hoạch đã duyệt (mục 6.1-F). Bước 0 xong; migration đã viết, **chưa chạy**; Edge Function, giao diện chưa viết |
+| 1A | Nền tảng và xác thực | 🟡 Đang làm: backend đăng nhập xong và đã kiểm chứng; giao diện gần xong; chưa lên website thật |
 | 1B | Quản lý lớp và học sinh | ⬜ |
 | 2 | Khóa học, quyền học bổ sung, bài học, học liệu, video, tiến độ, thông báo | ⬜ |
 | 3 | Câu hỏi 3 dạng, đề, làm bài, chấm điểm, xem đáp án, nhắc bài chưa hoàn thành | ⬜ |
@@ -50,12 +50,13 @@ Còn cần giáo viên tự kiểm tra lại (không cần gửi thông tin):
 
 ## 2. Hiện trạng mã nguồn
 
-- **Git:** nhánh `main`, đồng bộ `origin/main`, 1 commit.
-  - **Chưa commit:** `docs/`, `PROJECT_STATUS.md`, `.env.example`, `.gitignore`, `package.json`, `package-lock.json`, thư mục `supabase/`.
-- **Supabase CLI 3.6.0** (devDependency), đã `init` và `link` với project dev VatLyTrucTuyen. Cấu hình: `supabase/config.jsonc`.
-- **Migration** `supabase/migrations/20261217010000_gd1a_auth.sql`: đã viết, **chưa chạy** lên Supabase.
-- **Công cụ:** Node.js 26.15, npm 11.21, React 19.3, Vite 8.4, oxlint 1.94.
-- **Nội dung:** trang mẫu của Vite; chưa có router, chưa kết nối backend.
+- **Git:** `main` trên GitHub vẫn ở `87a2454` (website thật là trang mẫu Vite). Nhánh `giao-dien-s97` ở `66d36f4`; giao diện trẻ trung và phông Baloo 2 **chưa đẩy**.
+  - **Chưa đưa lên Git:** `supabase/`, `docs/SUPABASE_SETUP.md`, `.env.example`.
+- **Supabase (project dev VatLyTrucTuyen):** migration GĐ1A đã chạy; `student-login` và `admin-students` (chỉ "tạo") đang hoạt động.
+- **Công cụ:** Node.js 26.15, npm 11.21, React 19.3, Vite 8.4, oxlint 1.94, Supabase CLI 3.6.0.
+- **Bridge:** LaunchAgent chạy 5 phút một lần, tự nhận Issue đã duyệt, chạy được lint và build.
+
+Bảng dưới là kế hoạch ban đầu; `README.md` và `deploy.yml` đã sửa (2026-12-26, chưa đẩy); chưa xóa file mẫu Vite.
 
 | Thành phần | Xử lý ở GĐ1A |
 |---|---|
@@ -425,10 +426,10 @@ Danh sách file cụ thể của Bước 8 (giao diện GĐ1A) giữ như bản 
 
 ## 8. Việc tiếp theo
 
-1. **Giáo viên:** duyệt đề xuất cấu trúc và nội dung trang chủ (Bước 7), cung cấp thông tin còn thiếu (giới thiệu, thông tin giáo viên, logo nếu có).
-2. **Claude (Bước 8, sau khi được duyệt):** giao diện GĐ1A; `/login` khóa nút khi đang gửi (1A-7); duyệt câu chữ P5; xóa trang thử.
-3. **Bước 9:** biến môi trường trong workflow, `README.md`; giáo viên thêm 2 GitHub Variables.
-4. **Trước ⛔ Điểm dừng 2:** bỏ `http://localhost:5173` khỏi `ALLOWED_ORIGIN`; xóa file PIN tạm trên máy; quyết định giữ hay xóa dữ liệu thử.
+1. **Giáo viên:** đẩy bản giao diện mới lên nhánh `giao-dien-s97`; duyệt câu giới thiệu, chủ đề, logo; gửi thông tin giáo viên (Bước 7).
+2. **Nền tối** (1A-5) chưa làm: giáo viên quyết định làm ngay hay để sau.
+3. **Bước 9:** ✅ `README.md`, `deploy.yml` xong trên máy; **còn** giáo viên thêm 2 GitHub Variables.
+4. **Trước ⛔ Điểm dừng 2:** kiểm tra cuối GĐ1A; xóa file mẫu Vite và `dev-test/`; bỏ `http://localhost:5173` khỏi `ALLOWED_ORIGIN`; quyết định giữ hay xóa dữ liệu thử, demo.
 5. **Ghi nhận còn mở (mức thấp, chấp nhận):** lỗi "One-time token not found" khi cùng một tài khoản đăng nhập chồng lượt; `has_live_session()` báo lỗi thay vì trả false khi `session_id` không phải uuid (vẫn từ chối).
 
 ---
@@ -478,3 +479,9 @@ Danh sách file cụ thể của Bước 8 (giao diện GĐ1A) giữ như bản 
 | 2026-12-25 | Dọn thử nghiệm Bridge (giáo viên cho phép): xóa `docs/BRIDGE_TEST.md`, đóng Issue #3 |
 | 2026-12-25 | Đăng báo cáo giao diện lên Issue #2, nhãn `claude-done` (giáo viên cho phép). Issue vẫn mở, chờ đăng nhập thật và duyệt nội dung |
 | 2026-12-25 | Áp phong cách ảnh tham khảo của giáo viên cho khu học sinh và khu quản trị: thanh bên có biểu tượng (`Icon.jsx`), khối xanh với 3 vòng tiến độ (`Ring.jsx`), thẻ khóa học làm nổi khối của học sinh, khung đề kiểm tra và bài luyện tập. Số liệu học tập **chưa có**, hiện "Chưa có" chờ GĐ2–4. Không dùng hình 3D và thương hiệu trong ảnh. Không thêm gói, không đổi backend. Lint 0 lỗi, build đạt; xem ở 1280 px và 375 px bằng phản hồi đăng nhập giả |
+| 2026-12-25 | Giáo viên đẩy giao diện lên nhánh `giao-dien-s97` (commit `66d36f4`, kèm `61e83b7`). Đã đối chiếu 56/56 file trên GitHub giống bản trên máy, không có `.env`, `supabase/` hay khóa bí mật. `main` và website không đổi |
+| 2026-12-26 | Giao diện phong cách trẻ trung (giáo viên yêu cầu): bảng màu tươi, mỗi khối một màu và hình riêng (10 vàng – ném xiên, 11 xanh ngọc – sóng, 12 cam – nguyên tử), nút nổi khối. Trang chủ có trò ném bóng rổ tính theo công thức ném xiên (`src/pages/Home/HoopGame.jsx`, chỉ chạy trong trình duyệt, không lưu điểm). Chưa thêm phông chữ ngoài: chữ bo tròn chỉ có trên máy Apple. Không thêm gói, không đổi backend. Chưa đẩy lên GitHub |
+| 2026-12-26 | Cài phông Baloo 2 (`@fontsource-variable/baloo-2`, giấy phép OFL, giáo viên cho phép): phông nằm trong website, không gọi máy chủ ngoài; học sinh tải thêm khoảng 41 KB (phần Latin và tiếng Việt). Thay phông bo tròn chỉ có trên máy Apple. Cỡ chữ gốc tăng lên 18 px. Đủ mọi chữ có dấu tiếng Việt |
+| 2026-12-26 | Trang tạo tài khoản học sinh demo `/dev-test/demo.html` (giáo viên yêu cầu; chỉ chạy trên máy, Git bỏ qua, không có trong bản build). Giáo viên tự đăng nhập rồi bấm tạo; dùng `admin-students` có sẵn, lớp `Demo 10/11/12`; PIN chỉ hiện một lần. Mới thử bằng dữ liệu giả, **chưa tạo tài khoản thật**. Không tạo thêm tài khoản quản trị. PIN của `HS10001`, `HS10002` không còn bản lưu (thư mục tạm đã bị dọn), cần cấp lại ở GĐ1B |
+| 2026-12-26 | **Đăng nhập thật trên giao diện mới: ĐẠT** (project dev). Giáo viên đặt lại mật khẩu, đăng nhập và tự tạo 3 học sinh demo qua `/dev-test/demo.html`: `HS10003` (Demo 10), `HS11001` (Demo 11), `HS12001` (Demo 12); PIN do giáo viên giữ. Phiên `HS10003` kiểm tra chỉ đọc: `get_my_access()` = `student`, đúng tên và lớp; đọc `profiles` chỉ 1 dòng của mình, `classes` và `students` 0 dòng |
+| 2026-12-26 | **Bước 9 (phần Claude):** viết lại `README.md`; `deploy.yml` nhận 2 GitHub Variables công khai và **dừng build** nếu thiếu biến hoặc khóa không phải `sb_publishable_…` (thử 6 trường hợp, đúng cả 6). **Kiểm tra cuối GĐ1A với máy chủ thật, phiên học sinh demo:** vào `/admin` → `/forbidden`; `students`, `classes`, `login_events` 0 dòng; `student_credentials` bị từ chối; sửa `profiles.role` bị từ chối (42501); gọi `admin-students` → 403; `profiles` chỉ 1 dòng của mình. Auth: đăng ký công khai tắt, đăng nhập ẩn danh tắt, email bật |

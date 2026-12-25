@@ -6,7 +6,7 @@ export default function GradeTabs({ base }) {
   return (
     <nav className="pills" aria-label="Chọn khối lớp">
       {grades.map(({ grade }) => (
-        <NavLink key={grade} to={`${base}/${grade}`}>
+        <NavLink key={grade} to={`${base}/${grade}`} data-grade={grade}>
           Lớp {grade}
         </NavLink>
       ))}

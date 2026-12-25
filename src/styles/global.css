@@ -4,11 +4,16 @@
   box-sizing: border-box;
 }
 
+/* Baloo 2 nhỏ hơn phông hệ thống ở cùng cỡ; tăng lên để dấu tiếng Việt dễ đọc. */
+html {
+  font-size: 112.5%;
+}
+
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 16px/1.6 var(--font);
+  font: 1rem/1.55 var(--font);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -29,7 +34,7 @@ h3 {
 
 h1 {
   font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
-  letter-spacing: -0.02em;
+  font-weight: 800;
 }
 
 h2 {
@@ -71,6 +76,40 @@ a {
   margin-bottom: 28px;
 }
 
+/* Đầu trang theo màu của khối; --tone đặt trong tokens.css. */
+.grade-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+  padding: 28px 32px;
+  border-radius: 28px;
+  background: var(--tone);
+  color: var(--navy);
+}
+
+.grade-header p {
+  margin-top: 8px;
+  max-width: 60ch;
+}
+
+.grade-header svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 560px) {
+  .grade-header {
+    gap: 12px;
+    padding: 22px 20px;
+  }
+
+  .grade-header svg {
+    width: 84px;
+    height: 56px;
+  }
+}
+
 .page-header p,
 .muted {
   color: var(--muted);
@@ -103,9 +142,8 @@ a {
   gap: 10px;
   padding: 22px;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 2px solid var(--border);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
 }
 
 a.card {
@@ -130,20 +168,27 @@ a.card:hover {
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 8px 20px;
-  border: 1px solid var(--blue);
-  border-radius: 10px;
+  padding: 8px 22px;
+  border: 2px solid var(--edge);
+  border-radius: 999px;
   background: var(--blue);
+  /* Cạnh dưới dày làm nút nổi khối; khi bấm thì nút lún xuống. */
+  --edge: var(--blue-dark);
+  box-shadow: 0 4px 0 var(--edge);
   color: #fff;
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   cursor: pointer;
 }
 
+.button:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--edge);
+  transform: translateY(3px);
+}
+
 .button:hover {
-  background: var(--blue-dark);
-  border-color: var(--blue-dark);
+  background: #2450eb;
 }
 
 .button:disabled {
@@ -152,8 +197,9 @@ a.card:hover {
 }
 
 .button-secondary {
+  --edge: var(--border);
   background: var(--surface);
-  color: var(--blue);
+  color: var(--blue-dark);
 }
 
 .button-secondary:hover {
@@ -179,11 +225,11 @@ a.card:hover {
   align-items: center;
   min-height: 44px;
   padding: 6px 18px;
-  border: 1px solid var(--border);
+  border: 2px solid var(--border);
   border-radius: 999px;
   background: var(--surface);
   color: var(--navy);
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -192,9 +238,8 @@ a.card:hover {
 }
 
 .pills a[aria-current='page'] {
-  background: var(--navy);
+  background: var(--tone);
   border-color: var(--navy);
-  color: #fff;
 }
 
 .topic-list {
@@ -212,8 +257,8 @@ a.card:hover {
   gap: 16px;
   padding: 14px 18px;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  border: 2px solid var(--border);
+  border-radius: 16px;
 }
 
 .badge {
@@ -228,7 +273,7 @@ a.card:hover {
 
 .notice {
   padding: 12px 16px;
-  border-radius: 10px;
+  border-radius: 14px;
   background: var(--blue-soft);
   color: var(--navy);
 }
@@ -240,7 +285,7 @@ a.card:hover {
 
 .empty {
   padding: 28px 22px;
-  border: 1px dashed #b9c6dc;
+  border: 2px dashed #b3bfe8;
   border-radius: var(--radius);
   background: var(--surface);
 }

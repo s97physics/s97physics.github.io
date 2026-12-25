@@ -1,6 +1,4 @@
 .banner {
-  --grid-line: #3f79dd;
-  --arrow-color: #ffe08a;
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   align-items: center;
@@ -50,7 +48,7 @@
 }
 
 .track {
-  stroke: #6b9bea;
+  stroke: #6f8dff;
 }
 
 .progress {
@@ -67,6 +65,29 @@
 
 .noValue {
   font-size: 0.95rem;
+}
+
+.picture svg {
+  display: block;
+  width: 100%;
+}
+
+.gridLine {
+  fill: none;
+  stroke: #4670ff;
+}
+
+.arrow {
+  stroke: var(--yellow);
+  stroke-width: 2.5;
+}
+
+.arrowHead {
+  fill: var(--yellow);
+}
+
+.point {
+  fill: #fff;
 }
 
 .columns {
@@ -116,6 +137,19 @@
   font-size: 0.9rem;
 }
 
+.gradeTile {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--tone);
+  color: var(--navy);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
 .open {
   margin-left: auto;
   font-weight: 600;
@@ -153,7 +187,7 @@
 }
 
 .todo p {
-  color: #5c4a12;
+  color: #4a3b00;
 }
 
 @media (max-width: 960px) {

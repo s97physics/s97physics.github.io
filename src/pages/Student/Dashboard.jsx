@@ -1,9 +1,8 @@
 import { Link } from 'react-router'
-import Icon from '../../components/common/Icon.jsx'
 import { grades } from '../../config/site.js'
 import { useAuth } from '../../hooks/useAuth.js'
-import Projectile from '../Home/Projectile.jsx'
 import styles from './Dashboard.module.css'
+import Projectile from './Projectile.jsx'
 import Ring from './Ring.jsx'
 
 export default function StudentDashboard() {
@@ -30,7 +29,7 @@ export default function StudentDashboard() {
           <Ring label="Điểm trung bình" value={null} />
         </div>
         <div className={styles.picture}>
-          <Projectile caption={false} />
+          <Projectile />
         </div>
       </section>
 
@@ -44,7 +43,9 @@ export default function StudentDashboard() {
                 to={`/student/courses/${grade}`}
                 className={`${styles.course} ${grade === ownGrade ? styles.own : ''}`}
               >
-                <Icon name="book" />
+                <span className={styles.gradeTile} data-grade={grade}>
+                  {grade}
+                </span>
                 <span>
                   <strong>Vật lí {grade}</strong>
                   <small>{grade === ownGrade ? 'Khối của em' : `${topics.length} chủ đề`}</small>

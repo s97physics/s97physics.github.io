@@ -1,8 +1,8 @@
 // Thông tin chung của website. Đây là nội dung CÔNG KHAI: không ghi thông tin riêng tư ở đây.
 export const site = {
   name: 'S97 Physics',
-  // \u00a0 là dấu cách không ngắt dòng, giữ "chủ động" liền nhau trên điện thoại.
-  tagline: 'Học Vật lí chủ\u00a0động, từng bước vững\u00a0chắc',
+  // \u00a0 là dấu cách không ngắt dòng, giữ các từ đi đôi liền nhau khi xuống dòng.
+  tagline: 'Học Vật lí chủ\u00a0động, từng\u00a0bước vững\u00a0chắc',
   description:
     'Bài giảng, bài luyện tập và đề kiểm tra Vật lí 10, 11, 12. Đăng nhập bằng mã học sinh và PIN do giáo viên cấp.',
 }

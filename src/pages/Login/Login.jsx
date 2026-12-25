@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react'
 import { Navigate } from 'react-router'
+import GradeArt from '../../components/common/GradeArt.jsx'
+import { grades } from '../../config/site.js'
 import { useAuth } from '../../hooks/useAuth.js'
 import styles from './Login.module.css'
 
@@ -55,91 +57,100 @@ export default function Login() {
   const disabled = sending || !configured || status === 'loading'
 
   return (
-    <div className={`card ${styles.box}`}>
-      <h1>Đăng nhập</h1>
-
-      <div className={styles.roles} role="group" aria-label="Bạn là">
-        {ROLES.map(({ id, text }) => (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={role === id}
-            disabled={sending}
-            onClick={() => changeRole(id)}
-          >
-            {text}
-          </button>
+    <div className={styles.layout}>
+      <div className={styles.art} aria-hidden="true">
+        {grades.map(({ grade }) => (
+          <div key={grade} data-grade={grade}>
+            <GradeArt grade={grade} />
+          </div>
         ))}
       </div>
+      <div className={`card ${styles.box}`}>
+        <h1>Đăng nhập</h1>
 
-      {!configured && (
-        <p className="notice">Chức năng đăng nhập chưa được cấu hình trên bản này.</p>
-      )}
-      {notice && !error && (
-        <p className="notice" role="status">
-          {notice}
-        </p>
-      )}
+        <div className={styles.roles} role="group" aria-label="Bạn là">
+          {ROLES.map(({ id, text }) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={role === id}
+              disabled={sending}
+              onClick={() => changeRole(id)}
+            >
+              {text}
+            </button>
+          ))}
+        </div>
 
-      <form key={role} className={styles.form} onSubmit={handleSubmit} aria-busy={sending}>
-        {isStudent ? (
-          <>
-            <label>
-              Mã học sinh
-              <input
-                name="code"
-                required
-                autoComplete="off"
-                autoCapitalize="characters"
-                spellCheck="false"
-                placeholder="Ví dụ: HS10001"
-              />
-            </label>
-            <div className={styles.field}>
-              <label htmlFor="pin">PIN (8 chữ số)</label>
-              <div className={styles.pinRow}>
-                <input
-                  id="pin"
-                  name="pin"
-                  type={pinVisible ? 'text' : 'password'}
-                  required
-                  inputMode="numeric"
-                  maxLength={8}
-                  autoComplete="off"
-                />
-                <button type="button" onClick={() => setPinVisible(!pinVisible)}>
-                  {pinVisible ? 'Ẩn PIN' : 'Hiện PIN'}
-                </button>
-              </div>
-            </div>
-          </>
-        ) : (
-          <>
-            <label>
-              Email
-              <input name="email" type="email" required autoComplete="username" />
-            </label>
-            <label>
-              Mật khẩu
-              <input name="password" type="password" required autoComplete="current-password" />
-            </label>
-          </>
+        {!configured && (
+          <p className="notice">Chức năng đăng nhập chưa được cấu hình trên bản này.</p>
         )}
-
-        {error && (
-          <p className="notice notice-error" role="alert">
-            {error}
+        {notice && !error && (
+          <p className="notice" role="status">
+            {notice}
           </p>
         )}
 
-        <button type="submit" className="button" disabled={disabled}>
-          {sending ? 'Đang đăng nhập…' : 'Đăng nhập'}
-        </button>
-      </form>
+        <form key={role} className={styles.form} onSubmit={handleSubmit} aria-busy={sending}>
+          {isStudent ? (
+            <>
+              <label>
+                Mã học sinh
+                <input
+                  name="code"
+                  required
+                  autoComplete="off"
+                  autoCapitalize="characters"
+                  spellCheck="false"
+                  placeholder="Ví dụ: HS10001"
+                />
+              </label>
+              <div className={styles.field}>
+                <label htmlFor="pin">PIN (8 chữ số)</label>
+                <div className={styles.pinRow}>
+                  <input
+                    id="pin"
+                    name="pin"
+                    type={pinVisible ? 'text' : 'password'}
+                    required
+                    inputMode="numeric"
+                    maxLength={8}
+                    autoComplete="off"
+                  />
+                  <button type="button" onClick={() => setPinVisible(!pinVisible)}>
+                    {pinVisible ? 'Ẩn PIN' : 'Hiện PIN'}
+                  </button>
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              <label>
+                Email
+                <input name="email" type="email" required autoComplete="username" />
+              </label>
+              <label>
+                Mật khẩu
+                <input name="password" type="password" required autoComplete="current-password" />
+              </label>
+            </>
+          )}
 
-      {isStudent && (
-        <p className="muted">Dùng máy chung thì nhớ đăng xuất khi học xong.</p>
-      )}
+          {error && (
+            <p className="notice notice-error" role="alert">
+              {error}
+            </p>
+          )}
+
+          <button type="submit" className="button" disabled={disabled}>
+            {sending ? 'Đang đăng nhập…' : 'Đăng nhập'}
+          </button>
+        </form>
+
+        {isStudent && (
+          <p className="muted">Dùng máy chung thì nhớ đăng xuất khi học xong.</p>
+        )}
+      </div>
     </div>
   )
 }

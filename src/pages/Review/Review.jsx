@@ -1,5 +1,6 @@
 import { Navigate, useParams } from 'react-router'
 import Empty from '../../components/common/Empty.jsx'
+import GradeHeader from '../../components/common/GradeHeader.jsx'
 import GradeTabs from '../../components/common/GradeTabs.jsx'
 import { findGrade } from '../../config/site.js'
 import NotFound from '../NotFound/NotFound.jsx'
@@ -12,10 +13,9 @@ export default function Review() {
 
   return (
     <>
-      <header className="page-header">
-        <h1>Ôn tập kiểm tra Vật lí {info.grade}</h1>
-        <p>Ba dạng câu hỏi: chọn một đáp án, đúng/sai và trả lời ngắn.</p>
-      </header>
+      <GradeHeader grade={info.grade} title={`Ôn tập kiểm tra Vật lí ${info.grade}`}>
+        Ba dạng câu hỏi: chọn một đáp án, đúng/sai và trả lời ngắn.
+      </GradeHeader>
       <GradeTabs base="/review" />
       <div className="grid">
         <section>

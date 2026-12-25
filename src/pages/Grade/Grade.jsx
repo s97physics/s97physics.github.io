@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router'
+import GradeHeader from '../../components/common/GradeHeader.jsx'
 import { findGrade } from '../../config/site.js'
 import NotFound from '../NotFound/NotFound.jsx'
 
@@ -8,10 +9,9 @@ export default function Grade() {
 
   return (
     <>
-      <header className="page-header">
-        <h1>Vật lí {info.grade}</h1>
-        <p>{info.summary}</p>
-      </header>
+      <GradeHeader grade={info.grade} title={`Vật lí ${info.grade}`}>
+        {info.summary}
+      </GradeHeader>
 
       <div className="grid">
         <Link className="card" to={`/lectures/${info.grade}`}>

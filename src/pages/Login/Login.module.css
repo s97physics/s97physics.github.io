@@ -1,7 +1,47 @@
+/* Ba mảng màu của ba khối, nối liền với khung đăng nhập. */
+.layout {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 440px);
+  justify-content: center;
+  gap: 16px;
+}
+
+.art {
+  display: grid;
+  gap: 16px;
+}
+
+.art div {
+  display: grid;
+  place-items: center;
+  border-radius: 28px;
+  background: var(--tone);
+  color: var(--navy);
+}
+
+@media (max-width: 720px) {
+  .layout {
+    grid-template-columns: minmax(0, 440px);
+  }
+
+  .art {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .art div {
+    padding: 8px;
+    border-radius: 18px;
+  }
+
+  .art svg {
+    width: 100%;
+    height: 44px;
+  }
+}
+
 .box {
-  width: 100%;
-  max-width: 440px;
-  margin-inline: auto;
+  border-radius: 28px;
   gap: 18px;
   padding: clamp(20px, 5vw, 32px);
 }
@@ -11,14 +51,14 @@
   grid-template-columns: 1fr 1fr;
   gap: 4px;
   padding: 4px;
-  border-radius: 12px;
+  border-radius: 999px;
   background: var(--blue-soft);
 }
 
 .roles button {
   min-height: 44px;
   border: 0;
-  border-radius: 9px;
+  border-radius: 999px;
   background: transparent;
   color: var(--navy-soft);
   font: inherit;
@@ -27,7 +67,7 @@
 }
 
 .roles button[aria-pressed='true'] {
-  background: var(--navy);
+  background: var(--blue);
   color: #fff;
 }
 
@@ -47,8 +87,8 @@
   width: 100%;
   min-height: 46px;
   padding: 8px 12px;
-  border: 1px solid #8b99b3;
-  border-radius: 10px;
+  border: 2px solid #8089b8;
+  border-radius: 14px;
   background: #fff;
   color: var(--text);
   font: inherit;
