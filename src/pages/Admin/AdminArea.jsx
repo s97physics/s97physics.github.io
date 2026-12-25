@@ -4,6 +4,9 @@ import Empty from '../../components/common/Empty.jsx'
 import AreaLayout from '../../components/layout/AreaLayout.jsx'
 import NotFound from '../NotFound/NotFound.jsx'
 import Classes from './Classes.jsx'
+import Courses from './Courses.jsx'
+import LessonEditor from './LessonEditor.jsx'
+import Notifications from './Notifications.jsx'
 import Overview from './Overview.jsx'
 import Students from './Students.jsx'
 import { sections } from './sections.js'
@@ -28,7 +31,12 @@ export default function AdminArea() {
   // PIN vừa cấp, chưa in. Chỉ nằm trong bộ nhớ; mất khi tải lại trang hoặc đăng xuất.
   const [slips, setSlips] = useState([])
   // Mục đã có chức năng; các mục còn lại hiện khung "Sẽ có ở giai đoạn sau".
-  const pages = { classes: <Classes />, students: <Students slips={slips} setSlips={setSlips} /> }
+  const pages = {
+    classes: <Classes />,
+    courses: <Courses />,
+    notifications: <Notifications />,
+    students: <Students slips={slips} setSlips={setSlips} />,
+  }
 
   return (
     <Routes>
@@ -37,6 +45,8 @@ export default function AdminArea() {
         {sections.map(({ path, title, plan }) => (
           <Route key={path} path={path} element={pages[path] ?? <Section title={title} plan={plan} />} />
         ))}
+        <Route path="courses/:grade" element={<Courses />} />
+        <Route path="lessons/:id" element={<LessonEditor />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

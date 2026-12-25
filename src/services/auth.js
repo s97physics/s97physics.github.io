@@ -59,6 +59,7 @@ export async function fetchAccess(userId) {
     fullName: profile.data?.full_name ?? '',
     studentCode: row.student_code ?? '',
     className: row.class_name ?? '',
+    grade: row.grade, // khối của lớp hiện tại; null với giáo viên
   }
 }
 

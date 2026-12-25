@@ -1,0 +1,30 @@
+.notices {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.notices li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--panel);
+  overflow-wrap: anywhere;
+}
+
+.notices time {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.notices p {
+  flex-basis: 100%;
+  max-width: 70ch;
+  white-space: pre-line;
+}

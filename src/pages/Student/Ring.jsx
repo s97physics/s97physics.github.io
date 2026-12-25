@@ -10,7 +10,7 @@ export default function Ring({ label, value, text }) {
       <div className={styles.dial}>
         <svg viewBox="0 0 100 100" aria-hidden="true">
           <circle cx="50" cy="50" r="45" className={styles.track} />
-          {!empty && (
+          {value > 0 && (
             <circle
               cx="50"
               cy="50"

@@ -7,7 +7,7 @@
 |---|---|
 | Repository | `s97physics/s97physics.github.io` (nhánh `main`) |
 | Website | https://s97physics.github.io/ |
-| Giai đoạn hiện tại | **GĐ1A đã lên website thật (2026-12-26).** Còn: thử đăng nhập thật trên website. Tiếp theo: GĐ1B (đang làm) |
+| Giai đoạn hiện tại | **GĐ1A, GĐ1B đã lên website thật (2026-12-26).** Đang làm GĐ2 (mục 6.2) |
 | Cập nhật lần cuối | 2026-12-26 |
 
 Tài liệu:
@@ -23,12 +23,12 @@ Tài liệu:
 | Chuẩn bị | Node.js, Git, Vite, GitHub Pages, GitHub Actions | ✅ Xong (commit `87a2454`) |
 | 0 | Khảo sát và thiết kế | ✅ **Xong** (giáo viên xác nhận 2026-12-17): kiến trúc v3.2, quy định câu hỏi C1–C3 (tài liệu chưa commit) |
 | Supabase | Phần A của SUPABASE_SETUP.md + `.env.local` | ✅ Xong (2026-12-17), xem mục 1.1 |
-| 1A | Nền tảng và xác thực | 🟡 Đang làm: backend đăng nhập xong và đã kiểm chứng; giao diện đã lên website thật (2026-12-26) |
-| 1B | Quản lý lớp và học sinh | 🔄 Đang làm |
-| 2 | Khóa học, quyền học bổ sung, bài học, học liệu, video, tiến độ, thông báo | ⬜ |
+| 1A | Nền tảng và xác thực | ✅ Đã lên website thật (2026-12-26); chưa thử đăng nhập **học sinh** trên website thật |
+| 1B | Quản lý lớp và học sinh | ✅ Đã lên website thật (2026-12-26) |
+| 2 | Khóa học, quyền học bổ sung, bài học, học liệu, video, tiến độ, thông báo | 🔄 Kế hoạch ở mục 6.2, đã duyệt |
 | 3 | Câu hỏi 3 dạng, đề, làm bài, chấm điểm, xem đáp án, nhắc bài chưa hoàn thành | ⬜ |
 | 4 | Thời gian học, dashboard theo dõi, xuất Excel | ⬜ |
-| 5 | Kiểm thử bảo mật / điện thoại / tải, tối ưu, project production | ⬜ |
+| 5 | Kiểm thử bảo mật / điện thoại / tải, tối ưu, xóa dữ liệu thử | ⬜ |
 
 ### 1.1. Thiết lập Supabase đã hoàn thành (2026-12-17)
 
@@ -50,9 +50,9 @@ Còn cần giáo viên tự kiểm tra lại (không cần gửi thông tin):
 
 ## 2. Hiện trạng mã nguồn
 
-- **Git:** `main` và `giao-dien-s97` trên GitHub cùng ở `f4cfbdd` (website thật chạy bản GĐ1A). Nhánh `main` trên máy giáo viên chưa cập nhật theo.
+- **Git:** `main` và `giao-dien-s97` trên GitHub cùng ở `5bfc98c` (website thật chạy bản GĐ1A + GĐ1B). Nhánh `main` trên máy giáo viên chưa cập nhật theo.
   - **Chưa đưa lên Git:** `supabase/`, `docs/SUPABASE_SETUP.md`, `.env.example`.
-- **Supabase (project dev VatLyTrucTuyen):** migration GĐ1A đã chạy; `student-login` và `admin-students` (chỉ "tạo") đang hoạt động.
+- **Supabase (project dev VatLyTrucTuyen):** migration GĐ1A đã chạy; `student-login` và `admin-students` (đủ chức năng) đang hoạt động.
 - **Công cụ:** Node.js 26.15, npm 11.21, React 19.3, Vite 8.4, oxlint 1.94, Supabase CLI 3.6.0.
 - **Bridge:** LaunchAgent chạy 5 phút một lần, tự nhận Issue đã duyệt, chạy được lint và build.
 
@@ -144,7 +144,7 @@ Bảng dưới là kế hoạch ban đầu; `README.md` và `deploy.yml` đã s�
 | Đúng/Sai cố định 4 phát biểu a–d, chấm theo tỷ lệ chính thức của Bộ GD&ĐT × điểm tối đa P | Giáo viên chốt 2026-12-17 (C1, C2 đã xác nhận) |
 | `BrowserRouter` + `404.html`; CSS Modules; KaTeX; video bằng link | Đã thống nhất |
 | Heartbeat chỉ tính khi tab hiển thị và có thao tác | Đo thời gian học thật |
-| 1 project dev; project production sạch ở GĐ5 | Không dùng dữ liệu mẫu trong production |
+| ~~1 project dev; project production sạch ở GĐ5~~ → **dùng luôn project hiện tại, xóa dữ liệu thử trước khi cấp tài khoản thật** (G3, 2026-12-26) | Không phải chuyển bài giảng, PDF và cấp lại PIN |
 
 ### 4.3. Lịch sử điều chỉnh v2 → v3
 
@@ -275,7 +275,7 @@ Chi tiết lý do ở ARCHITECTURE.md mục 4.2.
 
 **Đã duyệt thêm:** hiện 10 lần đăng nhập gần nhất trong trang từng học sinh (dữ liệu `login_events` có sẵn).
 
-**Lưu ý:** GĐ5 dự kiến chuyển sang project production sạch. Nếu cấp tài khoản học sinh thật trước đó thì phải quyết định dùng luôn project hiện tại hay cấp lại tài khoản khi chuyển.
+**Lưu ý:** dùng luôn project hiện tại làm bản chính thức (G3, mục 6.2); xóa dữ liệu thử trước khi cấp tài khoản thật.
 
 **Kiểm tra cuối GĐ1B:**
 - Học sinh hoặc người chưa đăng nhập gọi mọi thao tác của `admin-students` đều bị từ chối (403/401).
@@ -450,6 +450,90 @@ Danh sách file cụ thể của Bước 8 (giao diện GĐ1A) giữ như bản 
 
 ---
 
+## 6.2. Kế hoạch chi tiết GĐ2 (2026-12-26, **ĐÃ DUYỆT**)
+
+**Phạm vi:** 3 khóa học, bài học (video, PDF, link, văn bản), quyền học bổ sung, ghi bài đã mở / đã học xong, thông báo. Đúng 6 bảng đã chốt: `courses`, `enrollments`, `lessons`, `lesson_resources`, `lesson_progress`, `notifications`. Không thêm bảng, không thêm Edge Function.
+
+**Không làm trong GĐ2:** câu hỏi, luyện tập, đề kiểm tra, ô nhập công thức KaTeX (GĐ3); thời gian học, bảng theo dõi tiến độ cả lớp (GĐ4).
+
+### A. Quyết định G1–G3 (giáo viên duyệt cả ba, 2026-12-26)
+
+| # | Câu hỏi | Đã chốt |
+|---|---|---|
+| G1 | Xếp bài học theo chủ đề? Bảng `lessons` đã duyệt chưa có chỗ ghi chủ đề | Có: thêm **một cột** `topic` vào `lessons`, chọn từ danh sách chủ đề đã duyệt ở `config/site.js` |
+| G2 | Khi nào tính là "đã học xong"? | Học sinh tự bấm "Đã học xong", bỏ đánh dấu được. GĐ3: bài có luyện tập thì tính theo việc nộp bài |
+| G3 | Dùng luôn project Supabase hiện tại làm bản chính thức, hay tạo project sạch ở GĐ5 (quyết định 4.2)? | Dùng luôn, xóa dữ liệu thử trước khi cấp tài khoản thật. Tạo project mới thì phải chuyển bài, PDF và cấp lại mọi PIN. Thay quyết định "project production sạch ở GĐ5" ở mục 4.2 |
+
+Mặc định, làm theo nếu giáo viên không đổi:
+- Đáp án (`answer`) hiện cùng lúc với tài liệu khác của bài (v3 đã bỏ chế độ hiện sau luyện tập). Muốn đưa sau thì thêm đáp án sau.
+- Công thức trong GĐ2 đặt trong PDF; ô văn bản chỉ là chữ thường. `body` nhận LaTeX từ GĐ3.
+- Khách chưa đăng nhập chỉ thấy danh sách chủ đề như hiện nay, không thấy tên bài.
+- PDF tối đa 20 MB mỗi file.
+
+### B. Các bước
+
+| Bước | Việc | Cần giáo viên |
+|---|---|---|
+| 13a ✅ | Mở quyền tạo file mới trong `supabase/migrations/`; file GĐ1A vẫn khóa | ✋ Bấm chạy một lệnh |
+| 13b ✅ | Viết migration GĐ2 và lệnh hoàn tác chỉ xóa phần GĐ2. Thử phân quyền trên PostgreSQL giả lập ở máy (thư mục tạm, không thêm vào dự án) | |
+| ⛔ 4 ✅ | Trình migration và kết quả thử | ✋ Cho phép chạy trên Supabase |
+| 13c ✅ | Chạy migration. Kiểm tra trên máy chủ thật bằng tài khoản thử | ✋ Đăng nhập tài khoản học sinh thử khi cần |
+| 13d ✅ | `admin-students`: thêm `enrollments`, `lesson_progress` vào `LEARNING_TABLES`; kiểm thử; triển khai, giữ bản cũ để quay lại | ✋ Cho phép triển khai (hỏi cùng ⛔ 4) |
+| 14a ✅ | `/admin/courses`: chọn khối, danh sách bài theo chủ đề; thêm, sửa, xóa, đổi thứ tự, ẩn/hiện; dán link video có xem trước | |
+| 14b ✅ (giáo viên chưa soạn bài thật) | Tài liệu của bài: tải PDF lên, link ngoài, văn bản; đổi thứ tự, xóa | ✋ Thử với một bài và PDF thật |
+| 14c ✅ | Quyền học thêm trong trang từng học sinh; `/admin/notifications` | |
+| 15a ✅ | Học sinh: danh sách bài theo khóa, trang bài học `/student/lessons/:id`, video, tài liệu, nút "Đã học xong" | |
+| 15b ✅ | Trang chủ học sinh: vòng "Bài đã học" dùng số liệu thật, học tiếp bài gần nhất; thông báo ở trang chủ và trang học sinh | |
+| 15c | Kiểm tra cuối GĐ2 (mục E) | ✋ Xem thử vai học sinh |
+| ⛔ 5 | Báo cáo | ✋ Cho phép commit, push, đưa lên website thật |
+
+### C. Máy chủ
+
+| Bảng | Khách | Học sinh | Giáo viên |
+|---|---|---|---|
+| `courses` | Đọc khóa công khai | Đọc khóa công khai | Đọc, sửa (3 dòng tạo sẵn) |
+| `enrollments` | — | Đọc của mình | Thêm, xóa |
+| `lessons`, `lesson_resources` | — | Đọc bài đang hiện, thuộc khóa được học | Toàn quyền |
+| `lesson_progress` | — | Đọc của mình, ghi qua hàm | Đọc |
+| `notifications` | Đọc tin đã đăng | Đọc tin đã đăng | Toàn quyền |
+| Kho file `lesson-files` (riêng tư) | — | Đọc PDF của bài được xem, qua link tạm 1 giờ | Toàn quyền |
+
+- **Hàm kiểm tra quyền:** `my_course_ids()` (các khóa được học); tài liệu và PDF đọc được khi và chỉ khi đọc được bài; xây trên `is_active_student()` nên tài khoản bị khóa mất quyền ngay.
+- **Hàm học sinh gọi:** `get_my_courses()` (khóa nào được học, tổng số bài, số bài đã xong), `open_lesson(lesson_id)`, `set_lesson_done(lesson_id, done)`. Hàm lấy học sinh từ phiên đăng nhập, không nhận mã học sinh từ trình duyệt.
+- **Hàm giáo viên gọi:** `set_lesson_order(course_id, lesson_ids)`, đổi thứ tự trong một giao dịch.
+- Đường dẫn file: `<lesson_id>/<mã ngẫu nhiên>.pdf`; máy chủ chỉ nhận PDF, tối đa 20 MB.
+- `lesson_progress.student_id` và `enrollments.student_id` dùng `on delete restrict`: học sinh có dữ liệu học tập thì không xóa được, kể cả khi hai thao tác xảy ra cùng lúc.
+- Link chỉ nhận `https`; video chỉ nhận YouTube và Google Drive, tự tạo địa chỉ nhúng từ mã video.
+
+### D. Giao diện
+
+- Bài mới mặc định **ẩn**; giáo viên bấm "Hiện cho học sinh" khi soạn xong.
+- Xóa bài đã có học sinh học: cảnh báo số học sinh, khuyên ẩn bài; xóa thì mất dữ liệu đã học của bài đó. Xóa bài thì xóa cả PDF; PDF xóa lỗi thì báo, không để sót lặng lẽ.
+- Khối của học sinh lấy từ lớp (`get_my_access().grade`), thay cách đoán từ mã học sinh ở `Dashboard.jsx` (sai khi em chuyển khối).
+- Thông báo hiện cho cả khách: có dòng nhắc giáo viên không ghi thông tin riêng của học sinh.
+
+### E. Kiểm tra cuối GĐ2
+
+- Học sinh lớp 10 không đọc được bài, tài liệu, PDF của khóa 11, kể cả gọi thẳng máy chủ; được cấp quyền thêm thì đọc được; thu quyền thì mất ngay.
+- Bài ẩn: học sinh không đọc được bài và không lấy được link PDF.
+- Học sinh không ghi thẳng được vào bảng nào, không ghi hộ tiến độ của em khác.
+- Khách không đọc được bài học; chỉ đọc khóa công khai và tin đã đăng.
+- Tài khoản bị khóa không lấy được link PDF mới.
+- Không xóa được học sinh đã có dữ liệu học tập.
+- Mở PDF và video trên điện thoại; `lint`, `build` không lỗi; không khóa bí mật trong mã website.
+
+### F. Rủi ro
+
+| # | Rủi ro | Cách xử lý |
+|---|---|---|
+| R13 | Website thật và máy đang làm dùng chung cơ sở dữ liệu | Migration chỉ thêm mới, không sửa bảng GĐ1; có lệnh hoàn tác |
+| R14 | Video YouTube "Không công khai" vẫn xem được nếu có link; video Drive phải bật chia sẻ bằng link | Không khắc phục được bằng website. Giáo viên biết trước khi đăng |
+| R15 | Link PDF tạm vẫn mở được tới khi hết 1 giờ, kể cả khi vừa khóa học sinh; học sinh tải về vẫn gửi được cho người khác | Chấp nhận |
+| R16 | Gói miễn phí: kho 1 GB, tải ra 5 GB/tháng (thêm 5 GB qua bộ nhớ đệm), 50 MB/file, tạm dừng sau 1 tuần không dùng | Video không tải lên kho; nén PDF; theo dõi mức dùng |
+| R17 | Sau khi mở một bài, học sinh thử/demo không xóa được bằng nút Xóa | Đúng quy tắc 5.5.1. Muốn xóa: xóa bài thử trước (tiến độ mất theo), rồi xóa học sinh |
+
+---
+
 ## 7. Lộ trình các giai đoạn sau (tóm tắt)
 
 | GĐ | Nội dung chính |
@@ -457,7 +541,7 @@ Danh sách file cụ thể của Bước 8 (giao diện GĐ1A) giữ như bản 
 | 2 | 3 khóa học<br>Cấp quyền học bổ sung (`enrollments`) trong trang học sinh<br>Bài học: tạo, sửa, xóa, sắp xếp, ẩn/hiện<br>Link video nhúng; PDF + văn bản (lý thuyết, bài tập, đáp án)<br>Học sinh xem bài của khóa được học; ghi bài đã mở / hoàn thành<br>Thông báo đơn giản |
 | 3 | Cài `katex`<br>Ngân hàng câu hỏi 3 dạng (ô LaTeX có xem trước; upload hình đề bài và lời giải)<br>Bài luyện tập cuối bài và đề kiểm tra<br>Giao diện làm bài; chấm điểm; xem đáp án theo quy tắc X5<br>Ô "Cần nhắc nhở" cho giáo viên<br>Kiểm thử tự động cho hàm đọc số và hàm chấm |
 | 4 | Heartbeat và thời gian học<br>Dashboard: bài đã học, thời gian học, luyện tập đã/chưa hoàn thành, điểm, số lần làm, lịch sử<br>Bộ lọc; xuất Excel |
-| 5 | Rà soát bảo mật<br>Kiểm thử điện thoại, phòng máy, tải<br>Tối ưu<br>Project production sạch<br>Hướng dẫn sử dụng |
+| 5 | Rà soát bảo mật<br>Kiểm thử điện thoại, phòng máy, tải<br>Tối ưu<br>Xóa dữ liệu thử (G3)<br>Hướng dẫn sử dụng |
 
 ---
 
@@ -465,7 +549,7 @@ Danh sách file cụ thể của Bước 8 (giao diện GĐ1A) giữ như bản 
 
 1. ✅ **Bước 7:** giáo viên duyệt câu giới thiệu, chủ đề, logo chữ S97; **không** đăng thông tin giáo viên (2026-12-26).
 2. **Nền tối** (1A-5): không làm, theo hồ sơ bàn giao.
-3. **GĐ1B:** kế hoạch chi tiết ở mục 6, đã duyệt. Trang Lớp và Tổng quan xong trên máy; `admin-students` viết xong trên máy, đã triển khai và thử thật 22/22 mục đạt; trang Học sinh xong trên máy; mẫu phiếu đã duyệt; nhập Excel/Word, xuất Excel/PDF xong trên máy. Đã thử nhập thật 2 em giả, đạt. Giáo viên xác nhận bản in danh sách và nút tải file mẫu đều ổn. Còn: ⛔ Điểm dừng 3. Chưa thử đăng nhập thật trên website.
+3. **GĐ1B:** kế hoạch chi tiết ở mục 6, đã duyệt. Trang Lớp và Tổng quan xong trên máy; `admin-students` viết xong trên máy, đã triển khai và thử thật 22/22 mục đạt; trang Học sinh xong trên máy; mẫu phiếu đã duyệt; nhập Excel/Word, xuất Excel/PDF xong trên máy. Đã thử nhập thật 2 em giả, đạt. Giáo viên xác nhận bản in danh sách và nút tải file mẫu đều ổn. ⛔ Điểm dừng 3 đã qua: GĐ1B đã lên website thật, giáo viên đã đăng nhập được ở đó.
 4. **Bước 9:** ✅ `README.md`, `deploy.yml` xong trên máy; 2 GitHub Variables đã tạo (2026-12-26).
 5. **Trước ⛔ Điểm dừng 2:** ✅ giáo viên cho phép, đã đưa lên `main` (2026-12-26). Còn mở: xóa `dev-test/`; bỏ `http://localhost:5173` khỏi `ALLOWED_ORIGIN`; quyết định giữ hay xóa dữ liệu thử, demo.
 6. **Ghi nhận còn mở (mức thấp, chấp nhận):** lỗi "One-time token not found" khi cùng một tài khoản đăng nhập chồng lượt; `has_live_session()` báo lỗi thay vì trả false khi `session_id` không phải uuid (vẫn từ chối).
@@ -534,3 +618,12 @@ Danh sách file cụ thể của Bước 8 (giao diện GĐ1A) giữ như bản 
 | 2026-12-26 | Giáo viên duyệt mẫu phiếu. **Bước 12a (trên máy):** cài `papaparse` 5.7.2; `utils/studentCsv.js`, `ImportStudents.jsx`: nhận dấu phẩy, chấm phẩy, tab, UTF-8/UTF-16; xem trước, báo dòng lỗi, bỏ qua em trùng họ tên trong lớp (chọn được nếu muốn tạo); tạo lần lượt, dừng khi mất kết nối, nhập lại file để làm tiếp. Xuất CSV không có PIN, chặn công thức. Sửa 2 lỗi phát hiện khi thử: đoán sai dấu phân cách khi file có một học sinh; bấm đúp nút tạo sinh tài khoản trùng. 10 kiểm thử đọc file đạt; giao diện thử với máy chủ giả. **Chưa** nhập CSV vào máy chủ thật, chưa mở file bằng Excel, chưa commit |
 | 2026-12-26 | Giáo viên không muốn dùng CSV. **Đổi 12a (trên máy):** gỡ `papaparse`, thêm `fflate` 0.8.4 (MIT, đọc/ghi zip); bỏ `utils/studentCsv.js`, thay bằng `utils/office.js` (đọc bảng trong .xlsx, .docx; tạo .xlsx) và `utils/studentList.js`. Nhập Excel/Word: tự tìm dòng tiêu đề, họ và tên tách hai cột, mỗi trang tính một lớp, không có cột Lớp thì chọn lớp trên màn hình, dòng không có STT (tổng cộng) bị bỏ. Xuất Excel; danh sách và phiếu in hoặc lưu PDF (`PrintOnly.jsx`). File PDF, .doc, .xls không nhập trực tiếp: báo cách lưu lại. Đã thử file tạo bằng `exceljs`, `docx`, với máy chủ giả, 375 px không tràn; file xuất mở được bằng trình xem trước của macOS. **Chưa** thử file từ Word/Excel thật, chưa nhập vào máy chủ thật, chưa in thật, chưa commit |
 | 2026-12-26 | **12c, thử nhập trên máy chủ thật (giáo viên cho phép):** nhập file Excel 2 em giả vào lớp Thử 10A: tạo đủ 2 em (HS10004, HS10005), đúng tên, đúng lớp, có 2 phiếu với PIN 8 số, lệnh in nhận đủ 2 phiếu; nhập lại file thì nhận ra 2 em trùng, không tạo thêm. Đã xóa 2 em giả, còn đúng 5 tài khoản cũ. Giáo viên xác nhận bản in danh sách và nút tải file Excel mẫu đều ổn. Chưa kiểm chứng: file thật của trường, đăng nhập bằng PIN vừa cấp |
+| 2026-12-26 | **⛔ Điểm dừng 3 qua:** giáo viên đẩy nhánh `giao-dien-s97` và cho phép gộp; `main` = `5bfc98c`, Actions triển khai thành công. Website thật: các trang mở đúng, không tràn ngang; giáo viên đã đăng nhập trên website thật, trang Học sinh đọc đủ 5 em. Mã `supabase/` chưa có trên GitHub |
+| 2026-12-26 | Viết kế hoạch chi tiết GĐ2 (mục 6.2), **chờ duyệt**; chưa viết mã, chưa đụng máy chủ. Chờ quyết định G1–G3 |
+| 2026-12-26 | Giáo viên duyệt kế hoạch GĐ2 và G1–G3 (cột `topic`; học sinh tự bấm "Đã học xong"; dùng luôn project hiện tại). Bắt đầu 13a |
+| 2026-12-26 | **13a, 13b xong (trên máy):** `migrations/20261226010000_gd2_lessons.sql` (6 bảng, 5 hàm, kho `lesson-files`), `rollback/` cùng tên. Thử trên PostgreSQL giả lập (PGlite, cả migration GĐ1A thật): 87/87 mục phân quyền, ràng buộc đạt; hoàn tác rồi chạy lại được. `admin-students`: không xóa học sinh có `enrollments` hoặc `lesson_progress` (chưa triển khai). **Chờ ⛔ 4:** chưa chạy gì trên Supabase |
+| 2026-12-26 | **⛔ 4 qua:** giáo viên cho phép; đã chạy migration GĐ2 trên Supabase, triển khai `admin-students` phiên bản 4 (bản 3 giữ ở thư mục tạm). Kiểm tra trên máy chủ thật với vai giáo viên và khách (`dev-test/gd2-check.js`): 23/23 đạt, gồm tải PDF, link tạm, chặn khách; đã xóa dữ liệu thử, còn 5 học sinh. **Chưa** kiểm tra vai học sinh và việc chặn xóa học sinh có dữ liệu trên máy chủ thật |
+| 2026-12-26 | **13c xong:** thử vai học sinh trên máy chủ thật bằng HS10001 (giáo viên cho phép cấp PIN mới, PIN không lưu lại): 26/26 đạt, gồm bài ẩn, bài khối khác, link PDF, cấp và thu quyền, không xóa được em đã có dữ liệu học. Đã dọn sạch, còn 5 học sinh |
+| 2026-12-26 | **14a–14c (trên máy):** `Courses.jsx`, `LessonEditor.jsx`, `Resources.jsx`, `ExtraCourses.jsx`, `Notifications.jsx`, `Video.jsx`; `services/lessons.js`, `files.js`, `enrollments.js`, `notifications.js`, `write.js`; `utils/video.js`, `lessons.js`. Thêm một đường dẫn so với kiến trúc: `/admin/lessons/:id` (soạn bài). Nút ghi thử với máy chủ giả, đọc thử với máy chủ thật; 375 px không tràn. **Chưa** thử nút ghi của trang mới với máy chủ thật, chưa commit |
+| 2026-12-26 | **15a–15b (trên máy):** `Student/Lesson.jsx`, `Course.jsx`, `Dashboard.jsx`, `Notices.jsx`, `services/learning.js`; menu học sinh chỉ có khóa được học; khối lấy từ `get_my_access`, không suy từ mã. Thử với máy chủ giả: đạt, 375 px không tràn. Trên máy chủ thật mới chạy các câu đọc bằng phiên giáo viên (không lỗi, chưa có dữ liệu). **Chưa** thử vai học sinh trên giao diện thật. Giáo viên báo đã thử soạn bài, nhưng lúc kiểm tra máy chủ có 0 bài, 0 file, 0 thông báo nên 14b chưa xác nhận được. Chưa commit |
+| 2026-12-26 | **Thử trọn lượt trên máy chủ thật (giáo viên cho phép):** soạn bài, video, PDF, đáp án, hiện bài, đăng thông báo bằng giao diện; HS10001 (PIN mới, không lưu lại) xem bài, mở PDF, học tiếp, đánh dấu học xong, đăng xuất: đạt. Đã xóa hết dữ liệu thử: 0 bài, 0 file, 0 thông báo, còn 5 học sinh. Sửa chấm vàng thừa ở vòng tiến độ khi bằng 0. Chưa commit |

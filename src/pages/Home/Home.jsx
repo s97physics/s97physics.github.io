@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
 import GradeArt from '../../components/common/GradeArt.jsx'
+import Notices from '../../components/common/Notices.jsx'
 import { grades, site } from '../../config/site.js'
 import { useAuth } from '../../hooks/useAuth.js'
 import HoopGame from './HoopGame.jsx'
@@ -42,6 +43,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <Notices />
 
       <section className="section">
         <h2>Cách sử dụng</h2>

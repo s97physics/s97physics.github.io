@@ -1,6 +1,9 @@
 import { Link } from 'react-router'
-import { grades } from '../../config/site.js'
+import LoadState from '../../components/common/LoadState.jsx'
+import Notices from '../../components/common/Notices.jsx'
 import { useAuth } from '../../hooks/useAuth.js'
+import { useLoad } from '../../hooks/useLoad.js'
+import { loadMyCourses, loadRecentLesson } from '../../services/learning.js'
 import styles from './Dashboard.module.css'
 import Projectile from './Projectile.jsx'
 import Ring from './Ring.jsx'
@@ -11,8 +14,11 @@ export default function StudentDashboard() {
     access.studentCode && `Mã học sinh: ${access.studentCode}`,
     access.className && `Lớp: ${access.className}`,
   ].filter(Boolean)
-  // Mã học sinh có dạng HS + khối + 3 số, ví dụ HS10001. Chỉ dùng để làm nổi khóa học của khối mình.
-  const ownGrade = Number(access.studentCode.match(/^HS(1[0-2])\d{3}$/)?.[1])
+  const { status, data: courses, reload } = useLoad(loadMyCourses)
+  const { data: recent } = useLoad(loadRecentLesson)
+  const sum = (key) => (courses ?? []).reduce((total, course) => total + course[key], 0)
+  const lessonCount = sum('lessonCount')
+  const doneCount = sum('doneCount')
 
   return (
     <>
@@ -21,10 +27,14 @@ export default function StudentDashboard() {
         <p>{details.join(' · ')}</p>
       </header>
 
-      {/* Chưa có dữ liệu học tập (GĐ2–4): truyền value/text thật vào đây khi có. */}
+      {/* Luyện tập và điểm chưa có dữ liệu (GĐ3): truyền value/text thật vào đây khi có. */}
       <section className={styles.banner} aria-label="Kết quả học tập">
         <div className={styles.rings}>
-          <Ring label="Bài đã học" value={null} />
+          <Ring
+            label="Bài đã học"
+            value={lessonCount ? doneCount / lessonCount : null}
+            text={`${doneCount}/${lessonCount}`}
+          />
           <Ring label="Luyện tập" value={null} />
           <Ring label="Điểm trung bình" value={null} />
         </div>
@@ -33,22 +43,33 @@ export default function StudentDashboard() {
         </div>
       </section>
 
+      <Notices />
+
       <div className={styles.columns}>
         <section>
           <h2>Khóa học</h2>
+          {status !== 'ready' && <LoadState status={status} onRetry={reload} />}
           <div className={styles.courses}>
-            {grades.map(({ grade, topics }) => (
+            {recent && (
+              <Link to={`/student/lessons/${recent.id}`} className={styles.course}>
+                <span>
+                  <strong>Học tiếp: {recent.title}</strong>
+                </span>
+                <span className={styles.open}>Mở</span>
+              </Link>
+            )}
+            {courses?.map(({ grade, title, lessonCount: total, doneCount: done }) => (
               <Link
                 key={grade}
                 to={`/student/courses/${grade}`}
-                className={`${styles.course} ${grade === ownGrade ? styles.own : ''}`}
+                className={`${styles.course} ${grade === access.grade ? styles.own : ''}`}
               >
                 <span className={styles.gradeTile} data-grade={grade}>
                   {grade}
                 </span>
                 <span>
-                  <strong>Vật lí {grade}</strong>
-                  <small>{grade === ownGrade ? 'Khối của em' : `${topics.length} chủ đề`}</small>
+                  <strong>{title}</strong>
+                  <small>{total ? `Đã học xong ${done} trong ${total} bài` : 'Chưa có bài giảng'}</small>
                 </span>
                 <span className={styles.open}>Mở</span>
               </Link>

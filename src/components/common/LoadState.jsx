@@ -1,4 +1,4 @@
-// Hiện khi dữ liệu của trang quản trị chưa sẵn sàng.
+// Hiện khi dữ liệu của trang chưa sẵn sàng.
 export default function LoadState({ status, onRetry }) {
   if (status === 'loading') {
     return (

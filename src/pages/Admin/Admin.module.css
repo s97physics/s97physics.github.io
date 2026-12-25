@@ -113,7 +113,12 @@
   gap: 4px;
 }
 
-.actions button {
+.actions button,
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   min-width: 44px;
   min-height: 44px;
   padding: 6px 12px;
@@ -126,7 +131,8 @@
   cursor: pointer;
 }
 
-.actions button:hover {
+.actions button:hover:not(:disabled),
+.actions a:hover {
   background: var(--blue-soft);
 }
 
@@ -204,7 +210,8 @@
 }
 
 .field input,
-.field select {
+.field select,
+.field textarea {
   min-height: 48px;
   max-width: 100%;
   padding: 8px 14px;
@@ -308,4 +315,84 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px 16px;
+}
+
+.field textarea {
+  width: 100%;
+  resize: vertical;
+}
+
+.field small {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.stack {
+  display: grid;
+  gap: 18px;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+}
+
+.pair input,
+.pair select {
+  width: 100%;
+  min-width: 0;
+}
+
+.pair .field {
+  min-width: 0;
+}
+
+.group {
+  margin-top: 28px;
+}
+
+.group h2 {
+  margin-bottom: 4px;
+}
+
+.name a {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choices legend {
+  padding: 0;
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.actions button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.body {
+  white-space: pre-line;
+}
+
+/* Màn hình hẹp: các nút của một dòng xuống dưới tên. */
+@media (max-width: 560px) {
+  .wrapRow {
+    flex-wrap: wrap;
+  }
+
+  .wrapRow .actions {
+    flex-basis: 100%;
+    flex-wrap: wrap;
+  }
 }

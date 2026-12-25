@@ -3,7 +3,7 @@ import { useRef, useState } from 'react'
 const FAILED = 'Không thực hiện được. Hãy kiểm tra mạng rồi thử lại.'
 
 // Chạy một thao tác ghi dữ liệu: bấm nhiều lần vẫn chỉ gửi một yêu cầu, và giữ thông báo kết quả.
-// action trả về { message } khi thất bại. run() trả về dữ liệu khi thành công, null khi thất bại.
+// action trả về { message } khi thất bại, { warning } khi xong nhưng có điều cần báo. run() trả về dữ liệu khi thành công, null khi thất bại.
 export function useAction() {
   const [busy, setBusy] = useState(false)
   const [result, setResult] = useState(null)
@@ -17,7 +17,8 @@ export function useAction() {
     const data = await action().catch(() => ({ message: FAILED }))
     locked.current = false
     setBusy(false)
-    setResult(data.message ? { error: data.message } : { done })
+    const problem = data.message ?? data.warning
+    setResult(problem ? { error: problem } : { done })
     return data.message ? null : data
   }
 

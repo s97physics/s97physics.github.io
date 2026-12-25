@@ -11,6 +11,7 @@ import {
   unlockStudent,
   updateStudent,
 } from '../../services/students.js'
+import ExtraCourses from './ExtraCourses.jsx'
 import StudentForm from './StudentForm.jsx'
 import styles from './Admin.module.css'
 
@@ -154,6 +155,8 @@ export default function StudentDetail({ student, classes, onPin, onChanged, onRe
           </button>
         </div>
       )}
+
+      <ExtraCourses studentId={id} grade={classes.find((item) => item.id === student.classId)?.grade} />
 
       <div>
         <h3>10 lần đăng nhập gần nhất</h3>

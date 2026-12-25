@@ -11,6 +11,7 @@ import Login from '../pages/Login/Login.jsx'
 import NotFound from '../pages/NotFound/NotFound.jsx'
 import Review from '../pages/Review/Review.jsx'
 import StudentCourse from '../pages/Student/Course.jsx'
+import StudentLesson from '../pages/Student/Lesson.jsx'
 import StudentDashboard from '../pages/Student/Dashboard.jsx'
 import RequireRole from './RequireRole.jsx'
 
@@ -40,6 +41,7 @@ export default function AppRoutes() {
       >
         <Route index element={<StudentDashboard />} />
         <Route path="courses/:grade" element={<StudentCourse />} />
+        <Route path="lessons/:id" element={<StudentLesson />} />
         <Route path="*" element={<NotFound />} />
       </Route>
 

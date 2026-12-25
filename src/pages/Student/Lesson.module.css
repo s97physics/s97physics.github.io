@@ -1,0 +1,79 @@
+.topic {
+  margin-top: 24px;
+}
+
+.lessons,
+.resources {
+  display: grid;
+  gap: 10px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lessons a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-radius: 16px;
+  background: var(--panel);
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.lessons a:hover {
+  background: var(--blue-soft);
+}
+
+.lessons a > :first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.lessons small {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.9rem;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.lessons a :global(.badge) {
+  background: var(--surface);
+}
+
+.lessons a .done {
+  background: var(--mint);
+  color: var(--navy);
+}
+
+.lesson {
+  display: grid;
+  gap: 24px;
+  max-width: 860px;
+  overflow-wrap: anywhere;
+}
+
+.body {
+  max-width: 70ch;
+  white-space: pre-line;
+}
+
+.resources li {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+.finish {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
