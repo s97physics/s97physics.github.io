@@ -7,7 +7,7 @@
 |---|---|
 | Repository | `s97physics/s97physics.github.io` (nhánh `main`) |
 | Website | https://s97physics.github.io/ |
-| Giai đoạn hiện tại | **GĐ1A – cuối Bước 8.** Bước 0–6 xong; giao diện đã viết, đăng nhập thật đạt (giáo viên và học sinh). Còn: nội dung trang chủ (Bước 7), nền tối, Bước 9, ⛔ Điểm dừng 2 |
+| Giai đoạn hiện tại | **GĐ1A – cuối Bước 8.** Bước 0–6 xong; giao diện đã viết, đăng nhập thật đạt (giáo viên và học sinh). Bước 7 và 9 xong. Còn: ⛔ Điểm dừng 2 (cho phép đưa lên website thật), nền tối |
 | Cập nhật lần cuối | 2026-12-26 |
 
 Tài liệu:
@@ -50,13 +50,13 @@ Còn cần giáo viên tự kiểm tra lại (không cần gửi thông tin):
 
 ## 2. Hiện trạng mã nguồn
 
-- **Git:** `main` trên GitHub vẫn ở `87a2454` (website thật là trang mẫu Vite). Nhánh `giao-dien-s97` ở `66d36f4`; giao diện trẻ trung và phông Baloo 2 **chưa đẩy**.
+- **Git:** `main` trên GitHub vẫn ở `87a2454` (website thật là trang mẫu Vite). Nhánh `giao-dien-s97` chứa toàn bộ GĐ1A, chờ đưa lên `main`.
   - **Chưa đưa lên Git:** `supabase/`, `docs/SUPABASE_SETUP.md`, `.env.example`.
 - **Supabase (project dev VatLyTrucTuyen):** migration GĐ1A đã chạy; `student-login` và `admin-students` (chỉ "tạo") đang hoạt động.
 - **Công cụ:** Node.js 26.15, npm 11.21, React 19.3, Vite 8.4, oxlint 1.94, Supabase CLI 3.6.0.
 - **Bridge:** LaunchAgent chạy 5 phút một lần, tự nhận Issue đã duyệt, chạy được lint và build.
 
-Bảng dưới là kế hoạch ban đầu; `README.md` và `deploy.yml` đã sửa (2026-12-26, chưa đẩy); chưa xóa file mẫu Vite.
+Bảng dưới là kế hoạch ban đầu; `README.md` và `deploy.yml` đã sửa; file mẫu Vite đã xóa (2026-12-26).
 
 | Thành phần | Xử lý ở GĐ1A |
 |---|---|
@@ -426,10 +426,10 @@ Danh sách file cụ thể của Bước 8 (giao diện GĐ1A) giữ như bản 
 
 ## 8. Việc tiếp theo
 
-1. **Giáo viên:** đẩy bản giao diện mới lên nhánh `giao-dien-s97`; duyệt câu giới thiệu, chủ đề, logo; gửi thông tin giáo viên (Bước 7).
-2. **Nền tối** (1A-5) chưa làm: giáo viên quyết định làm ngay hay để sau.
-3. **Bước 9:** ✅ `README.md`, `deploy.yml` xong trên máy; **còn** giáo viên thêm 2 GitHub Variables.
-4. **Trước ⛔ Điểm dừng 2:** kiểm tra cuối GĐ1A; xóa file mẫu Vite và `dev-test/`; bỏ `http://localhost:5173` khỏi `ALLOWED_ORIGIN`; quyết định giữ hay xóa dữ liệu thử, demo.
+1. ✅ **Bước 7:** giáo viên duyệt câu giới thiệu, chủ đề, logo chữ S97; **không** đăng thông tin giáo viên (2026-12-26).
+2. **Nền tối** (1A-5) chưa làm; bản đầu lên website chỉ có nền sáng.
+3. **Bước 9:** ✅ `README.md`, `deploy.yml` xong trên máy; 2 GitHub Variables đã tạo (2026-12-26).
+4. **Trước ⛔ Điểm dừng 2:** chờ giáo viên cho phép đưa lên `main`. Còn mở: xóa `dev-test/`; bỏ `http://localhost:5173` khỏi `ALLOWED_ORIGIN`; quyết định giữ hay xóa dữ liệu thử, demo.
 5. **Ghi nhận còn mở (mức thấp, chấp nhận):** lỗi "One-time token not found" khi cùng một tài khoản đăng nhập chồng lượt; `has_live_session()` báo lỗi thay vì trả false khi `session_id` không phải uuid (vẫn từ chối).
 
 ---
@@ -485,3 +485,4 @@ Danh sách file cụ thể của Bước 8 (giao diện GĐ1A) giữ như bản 
 | 2026-12-26 | Trang tạo tài khoản học sinh demo `/dev-test/demo.html` (giáo viên yêu cầu; chỉ chạy trên máy, Git bỏ qua, không có trong bản build). Giáo viên tự đăng nhập rồi bấm tạo; dùng `admin-students` có sẵn, lớp `Demo 10/11/12`; PIN chỉ hiện một lần. Mới thử bằng dữ liệu giả, **chưa tạo tài khoản thật**. Không tạo thêm tài khoản quản trị. PIN của `HS10001`, `HS10002` không còn bản lưu (thư mục tạm đã bị dọn), cần cấp lại ở GĐ1B |
 | 2026-12-26 | **Đăng nhập thật trên giao diện mới: ĐẠT** (project dev). Giáo viên đặt lại mật khẩu, đăng nhập và tự tạo 3 học sinh demo qua `/dev-test/demo.html`: `HS10003` (Demo 10), `HS11001` (Demo 11), `HS12001` (Demo 12); PIN do giáo viên giữ. Phiên `HS10003` kiểm tra chỉ đọc: `get_my_access()` = `student`, đúng tên và lớp; đọc `profiles` chỉ 1 dòng của mình, `classes` và `students` 0 dòng |
 | 2026-12-26 | **Bước 9 (phần Claude):** viết lại `README.md`; `deploy.yml` nhận 2 GitHub Variables công khai và **dừng build** nếu thiếu biến hoặc khóa không phải `sb_publishable_…` (thử 6 trường hợp, đúng cả 6). **Kiểm tra cuối GĐ1A với máy chủ thật, phiên học sinh demo:** vào `/admin` → `/forbidden`; `students`, `classes`, `login_events` 0 dòng; `student_credentials` bị từ chối; sửa `profiles.role` bị từ chối (42501); gọi `admin-students` → 403; `profiles` chỉ 1 dòng của mình. Auth: đăng ký công khai tắt, đăng nhập ẩn danh tắt, email bật |
+| 2026-12-26 | Giáo viên duyệt nội dung trang chủ, bỏ phần giáo viên. Xóa file mẫu Vite không còn dùng (`src/App.css`, `src/index.css`, `src/assets/`, `public/icons.svg`, `public/favicon.svg`; vẫn còn trong lịch sử Git) |

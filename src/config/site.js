@@ -7,7 +7,7 @@ export const site = {
     'Bài giảng, bài luyện tập và đề kiểm tra Vật lí 10, 11, 12. Đăng nhập bằng mã học sinh và PIN do giáo viên cấp.',
 }
 
-// Danh sách chủ đề là BẢN NHÁP theo chương trình GDPT 2018, chờ giáo viên duyệt.
+// Danh sách chủ đề theo chương trình GDPT 2018, giáo viên đã duyệt.
 export const grades = [
   {
     grade: 10,
